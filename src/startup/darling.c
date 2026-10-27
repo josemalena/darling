@@ -789,9 +789,14 @@ pid_t spawnInitProcess(void)
 		exit(1);
 	}
 
-	if (unshare(CLONE_NEWUTS | CLONE_NEWIPC) != 0)
+	// Fork: el IPC de SysV se comparte con el host. Con un IPC propio, el
+	// segmento que Mesa crea para MIT-SHM no existe para el servidor X: el
+	// xcb_shm_attach falla, eglSwapBuffers da EGL_BAD_SURFACE y toda ventana
+	// de AppKit sale negra. La memoria compartida POSIX sigue aislada por el
+	// /dev/shm privado que monta darlingserver.
+	if (unshare(CLONE_NEWUTS) != 0)
 	{
-		fprintf(stderr, "Cannot unshare UTS and IPC namespaces to create darling-init: %s\n", strerror(errno));
+		fprintf(stderr, "Cannot unshare UTS namespace to create darling-init: %s\n", strerror(errno));
 		exit(1);
 	}
 
