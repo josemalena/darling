@@ -378,8 +378,12 @@ void spawnShell(int fd)
 							if (DBG) printf("fg_pid = %d\n", fg_pid);
 							kill(fg_pid, darwin_signal);
 						}
-						else
-							kill(-shell_pid, darwin_signal);
+						// Fork: sin terminal no hay grupo con el pid del hijo (el
+						// setsid() lo hace este proceso, antes del fork), y
+						// kill(-shell_pid) daba ESRCH: el SIGTERM al cliente
+						// darling se perdía y la app no se cerraba.
+						else if (kill(-shell_pid, darwin_signal) != 0 && errno == ESRCH)
+							kill(shell_pid, darwin_signal);
 					}
 
 					break;
