@@ -36,6 +36,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <termios.h>
 #include <pty.h>
 #include <pwd.h>
+#include <sys/prctl.h>
 #include "../shellspawn/shellspawn.h"
 #include "darling.h"
 #include "darling-config.h"
@@ -50,6 +51,41 @@ char *prefix;
 uid_t g_originalUid, g_originalGid;
 bool g_fixPermissions = false;
 char g_workingDirectory[4096];
+
+// Fork: suelta root del todo (real, efectivo y guardado). Antes solo se hacía
+// seteuid(), y el cliente quedaba con «Uid: 0 501 0 501»: ni el usuario ni
+// timeout lo podían matar, y una app colgada obligaba a usar sudo kill.
+// Después de esto el cliente solo habla con shellspawn por su socket, que es
+// del usuario. Si algo falla, o si root se puede recuperar, se sale.
+static void dropPrivilegesForGood(void)
+{
+	uid_t ruid, euid, suid;
+	gid_t rgid, egid, sgid;
+
+	if (setresgid(g_originalGid, g_originalGid, g_originalGid) != 0
+		|| setresuid(g_originalUid, g_originalUid, g_originalUid) != 0)
+	{
+		fprintf(stderr, "Cannot drop root privileges: %s\n", strerror(errno));
+		exit(1);
+	}
+
+	if (getresuid(&ruid, &euid, &suid) != 0 || getresgid(&rgid, &egid, &sgid) != 0
+		|| ruid != g_originalUid || euid != g_originalUid || suid != g_originalUid
+		|| rgid != g_originalGid || egid != g_originalGid || sgid != g_originalGid)
+	{
+		fprintf(stderr, "Root privileges were not fully dropped\n");
+		exit(1);
+	}
+
+	if (g_originalUid != 0 && setresuid(0, 0, 0) == 0)
+	{
+		fprintf(stderr, "Root privileges can still be regained\n");
+		exit(1);
+	}
+
+	// Sin esto, /proc/<pid> sigue siendo de root (el binario es setuid).
+	prctl(PR_SET_DUMPABLE, 1, 0, 0, 0);
+}
 
 int main(int argc, char ** argv)
 {
@@ -190,7 +226,7 @@ int main(int argc, char ** argv)
 	joinNamespace(pidInit, CLONE_NEWNS, "mnt");
 #endif
 
-	seteuid(g_originalUid);
+	dropPrivilegesForGood();
 
 	if (strcmp(argv[1], "shell") == 0)
 	{
