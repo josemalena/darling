@@ -2,6 +2,7 @@
  This file is part of Darling.
 
  Copyright (C) 2023 Darling Team
+ Copyright (C) 2026 Jose Alberto de la Cruz Malena
 
  Darling is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -18,17 +19,14 @@
 */
 
 #import <UniformTypeIdentifiers/_UTConstantType.h>
+#include <limits.h>
 
 @implementation _UTConstantType
 
-- (NSMethodSignature *)methodSignatureForSelector:(SEL)aSelector
-{
-    return [NSMethodSignature signatureWithObjCTypes: "v@:"];
-}
-
-- (void)forwardInvocation:(NSInvocation *)anInvocation
-{
-    NSLog(@"Stub called: %@ in %@", NSStringFromSelector([anInvocation selector]), [self class]);
-}
+- (id)retain { return self; }
+- (oneway void)release { }
+- (id)autorelease { return self; }
+- (NSUInteger)retainCount { return UINT_MAX; }
+- (void)dealloc { if (0) [super dealloc]; }
 
 @end

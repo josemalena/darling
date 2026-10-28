@@ -19,6 +19,38 @@
 
 #include <Foundation/Foundation.h>
 
-@interface UTType : NSObject
+// UTType sobre la base de tipos de LaunchServices (la API en C de CoreServices).
+@interface UTType : NSObject <NSCopying, NSSecureCoding>
+{
+    NSString *_identifier;
+}
+
++ (instancetype)typeWithIdentifier:(NSString *)identifier;
++ (instancetype)typeWithFilenameExtension:(NSString *)filenameExtension;
++ (instancetype)typeWithFilenameExtension:(NSString *)filenameExtension conformingToType:(UTType *)supertype;
++ (instancetype)typeWithMIMEType:(NSString *)mimeType;
++ (instancetype)typeWithMIMEType:(NSString *)mimeType conformingToType:(UTType *)supertype;
++ (instancetype)typeWithTag:(NSString *)tag tagClass:(NSString *)tagClass conformingToType:(UTType *)supertype;
++ (NSArray<UTType *> *)typesWithTag:(NSString *)tag tagClass:(NSString *)tagClass conformingToType:(UTType *)supertype;
++ (instancetype)exportedTypeWithIdentifier:(NSString *)identifier;
++ (instancetype)importedTypeWithIdentifier:(NSString *)identifier;
+
+@property(readonly) NSString *identifier;
+@property(readonly) NSString *preferredFilenameExtension;
+@property(readonly) NSString *preferredMIMEType;
+@property(readonly) NSString *localizedDescription;
+@property(readonly) NSDictionary<NSString *, NSArray<NSString *> *> *tags;
+@property(readonly) NSSet<UTType *> *supertypes;
+@property(readonly, getter=isDeclared) BOOL declared;
+@property(readonly, getter=isDynamic) BOOL dynamic;
+@property(readonly, getter=isPublicType) BOOL publicType;
+
+- (BOOL)conformsToType:(UTType *)type;
+- (BOOL)isSupertypeOfType:(UTType *)type;
+- (BOOL)isSubtypeOfType:(UTType *)type;
 
 @end
+
+extern NSString *const UTTagClassFilenameExtension;
+extern NSString *const UTTagClassMIMEType;
+

@@ -2,6 +2,7 @@
  This file is part of Darling.
 
  Copyright (C) 2023 Darling Team
+ Copyright (C) 2026 Jose Alberto de la Cruz Malena
 
  Darling is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -17,8 +18,8 @@
  along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include <Foundation/Foundation.h>
+#import <UniformTypeIdentifiers/UTType.h>
 
-@interface _UTConstantType : NSObject
-
+// Las constantes UTTypePlainText y compañía: objetos fijos en __DATA.
+@interface _UTConstantType : UTType
 @end
