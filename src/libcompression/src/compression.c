@@ -1,7 +1,15 @@
 #include <compression.h>
+#include "lzfse.h"
+
+// Fork: LZFSE con la biblioteca abierta de Apple (src/external/lzfse, BSD),
+// compilada aquí mismo. Antes todo devolvía 0, y quien descomprimía (por
+// ejemplo, las imágenes de un Assets.car) recibía un búfer vacío. Los otros
+// algoritmos siguen sin implementar. Con scratch NULL, lzfse reserva el suyo.
 
 size_t
 compression_encode_scratch_buffer_size(compression_algorithm algorithm) {
+    if (algorithm == COMPRESSION_LZFSE)
+        return lzfse_encode_scratch_size();
     return 0;
 }
 
@@ -10,11 +18,15 @@ compression_encode_buffer(uint8_t * __restrict dst_buffer, size_t dst_size,
                           const uint8_t * __restrict src_buffer, size_t src_size,
                           void * __restrict __nullable scratch_buffer,
                           compression_algorithm algorithm) {
+    if (algorithm == COMPRESSION_LZFSE)
+        return lzfse_encode_buffer(dst_buffer, dst_size, src_buffer, src_size, scratch_buffer);
     return 0;
 }
 
 size_t
 compression_decode_scratch_buffer_size(compression_algorithm algorithm) {
+    if (algorithm == COMPRESSION_LZFSE)
+        return lzfse_decode_scratch_size();
     return 0;
 }
 
@@ -23,6 +35,8 @@ compression_decode_buffer(uint8_t * __restrict dst_buffer, size_t dst_size,
                           const uint8_t * __restrict src_buffer, size_t src_size,
                           void * __restrict __nullable scratch_buffer,
                           compression_algorithm algorithm) {
+    if (algorithm == COMPRESSION_LZFSE)
+        return lzfse_decode_buffer(dst_buffer, dst_size, src_buffer, src_size, scratch_buffer);
     return 0;
 }
 
