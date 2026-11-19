@@ -1,0 +1,30 @@
+project(TeaDB)
+
+remove_sdk_framework(TeaDB PRIVATE IOSSUPPORT)
+
+set(DYLIB_COMPAT_VERSION "1.0.0")
+set(DYLIB_CURRENT_VERSION "1.0.0")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(TeaDB PRIVATE IOSSUPPORT
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/TeaDB"
+)
+
+
+add_framework(TeaDB
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME TeaDB_ios
+	PRIVATE
+	IOSSUPPORT
+
+	SOURCES
+		src/TeaDBConstants.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

@@ -1,0 +1,4 @@
+DOCDocumentSourceIdentifierICloud)
+DOCDocumentSourceIdentifierICloudLegacy)
+DOCDocumentSourceIdentifierLocal)
+DOCDocumentSourceIdentifierRecentDocuments)

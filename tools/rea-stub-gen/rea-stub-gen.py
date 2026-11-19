@@ -27,6 +27,7 @@ NSLog. No copia nada de Apple: solo nombres de simbolos y versiones.
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -94,9 +95,9 @@ def nm_symbols(path, arch):
         parts = line.split()
         if len(parts) < 3:
             continue
-        kind, name = parts[-2], parts[-1]
-        if kind in ("U", "u"):
+        if parts[0] in ("U", "I"):
             continue
+        kind, name = parts[-2], parts[-1]
         symbols.append((kind, name))
     return symbols
 
@@ -158,7 +159,11 @@ def classify(symbols, provided=None):
 
         if bare.startswith(SKIP_PREFIXES):
             if bare.startswith("OBJC_CLASS_$_"):
-                classes.append(bare[len("OBJC_CLASS_$_"):])
+                cname = bare[len("OBJC_CLASS_$_"):]
+                if IDENT_RE.match(cname):
+                    classes.append(cname)
+                else:
+                    skipped.append(bare)
             continue
 
         if bare.startswith(("_objc_", "_mh_")) or bare in RESERVED:
@@ -263,9 +268,11 @@ def classes_file(name, classes):
     return "\n".join(body)
 
 
-def cmakelists(name, version, compat, current, sources, private):
+def cmakelists(name, version, compat, current, sources, private, iossupport=False):
     lines = ["project(%s)" % name, ""]
     extra = " PRIVATE" if private else ""
+    if iossupport:
+        extra += " IOSSUPPORT"
     lines.append("remove_sdk_framework(%s%s)" % (name, extra))
     lines.append("")
     lines.append('set(DYLIB_COMPAT_VERSION "%s")' % compat)
@@ -282,8 +289,12 @@ def cmakelists(name, version, compat, current, sources, private):
     lines.append("\tFAT")
     lines.append("\tCURRENT_VERSION")
     lines.append("\tVERSION ${FRAMEWORK_VERSION}")
+    if iossupport:
+        lines.append("\tTARGET_NAME %s_ios" % name)
     if private:
         lines.append("\tPRIVATE")
+    if iossupport:
+        lines.append("\tIOSSUPPORT")
     lines.append("")
     lines.append("\tSOURCES")
     for s in sources:
@@ -366,7 +377,7 @@ def generate_lib(macho, filename, out_root, arch, force, dry_run, provided=None)
             "data": len(data), "version": version}
 
 
-def generate(macho, name, out_root, arch, private, force, dry_run, provided=None):
+def generate(macho, name, out_root, arch, private, force, dry_run, provided=None, iossupport=False):
     dest = os.path.join(out_root, name)
     if os.path.exists(dest) and not force:
         print("%-32s ya existe, se salta" % name)
@@ -406,8 +417,12 @@ def generate(macho, name, out_root, arch, private, force, dry_run, provided=None
         sources.append(name + "Classes.m")
 
     sources = [s for s in sources if s.endswith(".m")]
+    if not sources:
+        print("%-32s sin simbolos que generar" % name)
+        shutil.rmtree(dest, ignore_errors=True)
+        return None
     write(os.path.join(dest, "CMakeLists.txt"),
-          cmakelists(name, version, compat, current, sources, private))
+          cmakelists(name, version, compat, current, sources, private, iossupport))
 
     if skipped:
         write(os.path.join(dest, "simbolos-saltados.txt"), "\n".join(skipped) + "\n")
@@ -416,9 +431,10 @@ def generate(macho, name, out_root, arch, private, force, dry_run, provided=None
             "data": len(data), "version": version}
 
 
-def framework_path(root, name, private):
+def framework_path(root, name, private, iossupport=False):
     sub = "PrivateFrameworks" if private else "Frameworks"
-    base = os.path.join(root, "System/Library", sub, name + ".framework")
+    prefix = "System/iOSSupport/System/Library" if iossupport else "System/Library"
+    base = os.path.join(root, prefix, sub, name + ".framework")
     for cand in (os.path.join(base, "Versions", "A", name),
                  os.path.join(base, name)):
         if os.path.exists(cand):
@@ -426,9 +442,10 @@ def framework_path(root, name, private):
     return None
 
 
-def list_frameworks(root, private):
+def list_frameworks(root, private, iossupport=False):
     sub = "PrivateFrameworks" if private else "Frameworks"
-    path = os.path.join(root, "System/Library", sub)
+    prefix = "System/iOSSupport/System/Library" if iossupport else "System/Library"
+    path = os.path.join(root, prefix, sub)
     if not os.path.exists(path):
         return []
     return sorted(d[:-10] for d in os.listdir(path) if d.endswith(".framework"))
@@ -445,6 +462,7 @@ def main():
     ap.add_argument("--catalina-root", help="raiz de macOS a leer")
     ap.add_argument("--darling-root", help="raiz de Darling instalado para ver que falta")
     ap.add_argument("--kind", choices=["framework", "lib"], default="framework")
+    ap.add_argument("--iossupport", action="store_true", help="frameworks de System/iOSSupport")
     ap.add_argument("--source", choices=["public", "private"], default="public")
     ap.add_argument("--only", help="lista separada por comas de frameworks")
     ap.add_argument("--limit", type=int, default=0)
@@ -461,7 +479,12 @@ def main():
         provided = provided_symbols(excl_root)
 
     if args.out is None:
-        args.out = default_lib_out if args.kind == "lib" else default_out
+        if args.kind == "lib":
+            args.out = default_lib_out
+        elif args.iossupport:
+            args.out = os.path.join(repo, "src", "iossupport-frameworks")
+        else:
+            args.out = default_out
 
     if args.macho:
         name = args.name or os.path.basename(args.macho)
@@ -502,9 +525,9 @@ def main():
         return 0
 
     private = args.source == "private"
-    names = list_frameworks(args.catalina_root, private)
+    names = list_frameworks(args.catalina_root, private, args.iossupport)
     if args.darling_root:
-        have = set(list_frameworks(args.darling_root, private))
+        have = set(list_frameworks(args.darling_root, private, args.iossupport))
         names = [n for n in names if n not in have]
     if args.only:
         wanted = [n.strip() for n in args.only.split(",") if n.strip()]
@@ -514,13 +537,13 @@ def main():
 
     total = {"classes": 0, "funcs": 0, "data": 0, "sin_binario": 0, "hechos": 0}
     for name in names:
-        macho = framework_path(args.catalina_root, name, private)
+        macho = framework_path(args.catalina_root, name, private, args.iossupport)
         if not macho:
             print("%-32s sin binario" % name)
             total["sin_binario"] += 1
             continue
         res = generate(macho, name, args.out, args.arch, private, args.force,
-                       args.dry_run, provided)
+                       args.dry_run, provided, args.iossupport)
         if not res:
             continue
         total["hechos"] += 1

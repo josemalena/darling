@@ -423,6 +423,7 @@ add_subdirectory(tools)
 add_subdirectory(frameworks)
 add_subdirectory(private-frameworks)
 add_subdirectory(libstubs)
+add_subdirectory(iossupport-frameworks)
 
 # /Applications
 #add_subdirectory(external/TextEdit)

@@ -1,0 +1,7 @@
+$ld$install_name$os4.3$/System/Library/PrivateFrameworks/WebKit.framework/WebKit
+$ld$install_name$os5.0$/System/Library/PrivateFrameworks/WebKit.framework/WebKit
+$ld$install_name$os5.1$/System/Library/PrivateFrameworks/WebKit.framework/WebKit
+$ld$install_name$os6.0$/System/Library/PrivateFrameworks/WebKit.framework/WebKit
+$ld$install_name$os6.1$/System/Library/PrivateFrameworks/WebKit.framework/WebKit
+$ld$install_name$os7.0$/System/Library/PrivateFrameworks/WebKit.framework/WebKit
+$ld$install_name$os7.1$/System/Library/PrivateFrameworks/WebKit.framework/WebKit
