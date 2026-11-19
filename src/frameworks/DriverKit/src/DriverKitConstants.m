@@ -1,0 +1,233 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por DriverKit. Valen NULL hasta que se implementen. */
+
+void* const IOBufferMemoryDescriptor_Class = (void*)0;
+void* const IODMACommand_Class = (void*)0;
+void* const IODataQueueDispatchSource_Class = (void*)0;
+void* const IODispatchQueue_Class = (void*)0;
+void* const IODispatchSource_Class = (void*)0;
+void* const IOInterruptDispatchSource_Class = (void*)0;
+void* const IOMemoryDescriptor_Class = (void*)0;
+void* const IOMemoryMap_Class = (void*)0;
+void* const IOServiceNotificationDispatchSource_Class = (void*)0;
+void* const IOService_Class = (void*)0;
+void* const IOTimerDispatchSource_Class = (void*)0;
+void* const IOUserClient_Class = (void*)0;
+void* const IOUserServer_Class = (void*)0;
+void* const IOVMPageSize = (void*)0;
+void* const OSAction_Class = (void*)0;
+void* const OSArray_Class = (void*)0;
+void* const OSBoolean_Class = (void*)0;
+void* const OSCollection_Class = (void*)0;
+void* const OSContainer_Class = (void*)0;
+void* const OSData_Class = (void*)0;
+void* const OSDictionary_Class = (void*)0;
+void* const OSNumber_Class = (void*)0;
+void* const OSObject_Class = (void*)0;
+void* const OSSerialization_Class = (void*)0;
+void* const OSString_Class = (void*)0;
+void* const _IOBlockStorageDevice_Class = (void*)0;
+void* const _ZTI11IOMemoryMap = (void*)0;
+void* const _ZTI12IODMACommand = (void*)0;
+void* const _ZTI12IOUserClient = (void*)0;
+void* const _ZTI12IOUserServer = (void*)0;
+void* const _ZTI12OSCollection = (void*)0;
+void* const _ZTI12OSDictionary = (void*)0;
+void* const _ZTI15IODispatchQueue = (void*)0;
+void* const _ZTI15OSDataMetaClass = (void*)0;
+void* const _ZTI15OSMetaClassBase = (void*)0;
+void* const _ZTI15OSSerialization = (void*)0;
+void* const _ZTI16IODispatchSource = (void*)0;
+void* const _ZTI16OSArrayMetaClass = (void*)0;
+void* const _ZTI17OSActionMetaClass = (void*)0;
+void* const _ZTI17OSNumberMetaClass = (void*)0;
+void* const _ZTI17OSObjectMetaClass = (void*)0;
+void* const _ZTI17OSStringMetaClass = (void*)0;
+void* const _ZTI18IOMemoryDescriptor = (void*)0;
+void* const _ZTI18IOServiceMetaClass = (void*)0;
+void* const _ZTI18OSBooleanMetaClass = (void*)0;
+void* const _ZTI20IOMemoryMapMetaClass = (void*)0;
+void* const _ZTI20OSContainerMetaClass = (void*)0;
+void* const _ZTI21IODMACommandInterface = (void*)0;
+void* const _ZTI21IODMACommandMetaClass = (void*)0;
+void* const _ZTI21IOTimerDispatchSource = (void*)0;
+void* const _ZTI21IOUserClientInterface = (void*)0;
+void* const _ZTI21IOUserClientMetaClass = (void*)0;
+void* const _ZTI21IOUserServerMetaClass = (void*)0;
+void* const _ZTI21OSCollectionMetaClass = (void*)0;
+void* const _ZTI21OSDictionaryMetaClass = (void*)0;
+void* const _ZTI21_IOBlockStorageDevice = (void*)0;
+void* const _ZTI24IOBufferMemoryDescriptor = (void*)0;
+void* const _ZTI24IODispatchQueueMetaClass = (void*)0;
+void* const _ZTI24OSSerializationMetaClass = (void*)0;
+void* const _ZTI25IODataQueueDispatchSource = (void*)0;
+void* const _ZTI25IODispatchSourceMetaClass = (void*)0;
+void* const _ZTI25IOInterruptDispatchSource = (void*)0;
+void* const _ZTI27IOMemoryDescriptorMetaClass = (void*)0;
+void* const _ZTI30IOTimerDispatchSourceMetaClass = (void*)0;
+void* const _ZTI30_IOBlockStorageDeviceMetaClass = (void*)0;
+void* const _ZTI33IOBufferMemoryDescriptorMetaClass = (void*)0;
+void* const _ZTI34IODataQueueDispatchSourceMetaClass = (void*)0;
+void* const _ZTI34IOInterruptDispatchSourceMetaClass = (void*)0;
+void* const _ZTI35IOServiceNotificationDispatchSource = (void*)0;
+void* const _ZTI44IOServiceNotificationDispatchSourceInterface = (void*)0;
+void* const _ZTI44IOServiceNotificationDispatchSourceMetaClass = (void*)0;
+void* const _ZTI6OSData = (void*)0;
+void* const _ZTI7OSArray = (void*)0;
+void* const _ZTI8OSAction = (void*)0;
+void* const _ZTI8OSNumber = (void*)0;
+void* const _ZTI8OSObject = (void*)0;
+void* const _ZTI8OSString = (void*)0;
+void* const _ZTI9IOService = (void*)0;
+void* const _ZTI9OSBoolean = (void*)0;
+void* const _ZTS11IOMemoryMap = (void*)0;
+void* const _ZTS12IODMACommand = (void*)0;
+void* const _ZTS12IOUserClient = (void*)0;
+void* const _ZTS12IOUserServer = (void*)0;
+void* const _ZTS12OSCollection = (void*)0;
+void* const _ZTS12OSDictionary = (void*)0;
+void* const _ZTS15IODispatchQueue = (void*)0;
+void* const _ZTS15OSDataMetaClass = (void*)0;
+void* const _ZTS15OSMetaClassBase = (void*)0;
+void* const _ZTS15OSSerialization = (void*)0;
+void* const _ZTS16IODispatchSource = (void*)0;
+void* const _ZTS16OSArrayMetaClass = (void*)0;
+void* const _ZTS17OSActionMetaClass = (void*)0;
+void* const _ZTS17OSNumberMetaClass = (void*)0;
+void* const _ZTS17OSObjectMetaClass = (void*)0;
+void* const _ZTS17OSStringMetaClass = (void*)0;
+void* const _ZTS18IOMemoryDescriptor = (void*)0;
+void* const _ZTS18IOServiceMetaClass = (void*)0;
+void* const _ZTS18OSBooleanMetaClass = (void*)0;
+void* const _ZTS20IOMemoryMapMetaClass = (void*)0;
+void* const _ZTS20OSContainerMetaClass = (void*)0;
+void* const _ZTS21IODMACommandInterface = (void*)0;
+void* const _ZTS21IODMACommandMetaClass = (void*)0;
+void* const _ZTS21IOTimerDispatchSource = (void*)0;
+void* const _ZTS21IOUserClientInterface = (void*)0;
+void* const _ZTS21IOUserClientMetaClass = (void*)0;
+void* const _ZTS21IOUserServerMetaClass = (void*)0;
+void* const _ZTS21OSCollectionMetaClass = (void*)0;
+void* const _ZTS21OSDictionaryMetaClass = (void*)0;
+void* const _ZTS21_IOBlockStorageDevice = (void*)0;
+void* const _ZTS24IOBufferMemoryDescriptor = (void*)0;
+void* const _ZTS24IODispatchQueueMetaClass = (void*)0;
+void* const _ZTS24OSSerializationMetaClass = (void*)0;
+void* const _ZTS25IODataQueueDispatchSource = (void*)0;
+void* const _ZTS25IODispatchSourceMetaClass = (void*)0;
+void* const _ZTS25IOInterruptDispatchSource = (void*)0;
+void* const _ZTS27IOMemoryDescriptorMetaClass = (void*)0;
+void* const _ZTS30IOTimerDispatchSourceMetaClass = (void*)0;
+void* const _ZTS30_IOBlockStorageDeviceMetaClass = (void*)0;
+void* const _ZTS33IOBufferMemoryDescriptorMetaClass = (void*)0;
+void* const _ZTS34IODataQueueDispatchSourceMetaClass = (void*)0;
+void* const _ZTS34IOInterruptDispatchSourceMetaClass = (void*)0;
+void* const _ZTS35IOServiceNotificationDispatchSource = (void*)0;
+void* const _ZTS44IOServiceNotificationDispatchSourceInterface = (void*)0;
+void* const _ZTS44IOServiceNotificationDispatchSourceMetaClass = (void*)0;
+void* const _ZTS6OSData = (void*)0;
+void* const _ZTS7OSArray = (void*)0;
+void* const _ZTS8OSAction = (void*)0;
+void* const _ZTS8OSNumber = (void*)0;
+void* const _ZTS8OSObject = (void*)0;
+void* const _ZTS8OSString = (void*)0;
+void* const _ZTS9IOService = (void*)0;
+void* const _ZTS9OSBoolean = (void*)0;
+void* const _ZTV11IOMemoryMap = (void*)0;
+void* const _ZTV12IODMACommand = (void*)0;
+void* const _ZTV12IOUserClient = (void*)0;
+void* const _ZTV12IOUserServer = (void*)0;
+void* const _ZTV12OSCollection = (void*)0;
+void* const _ZTV12OSDictionary = (void*)0;
+void* const _ZTV15IODispatchQueue = (void*)0;
+void* const _ZTV15OSDataMetaClass = (void*)0;
+void* const _ZTV15OSMetaClassBase = (void*)0;
+void* const _ZTV15OSSerialization = (void*)0;
+void* const _ZTV16IODispatchSource = (void*)0;
+void* const _ZTV16OSArrayMetaClass = (void*)0;
+void* const _ZTV17OSActionMetaClass = (void*)0;
+void* const _ZTV17OSNumberMetaClass = (void*)0;
+void* const _ZTV17OSObjectMetaClass = (void*)0;
+void* const _ZTV17OSStringMetaClass = (void*)0;
+void* const _ZTV18IOMemoryDescriptor = (void*)0;
+void* const _ZTV18IOServiceMetaClass = (void*)0;
+void* const _ZTV18OSBooleanMetaClass = (void*)0;
+void* const _ZTV20IOMemoryMapMetaClass = (void*)0;
+void* const _ZTV20OSContainerMetaClass = (void*)0;
+void* const _ZTV21IODMACommandMetaClass = (void*)0;
+void* const _ZTV21IOTimerDispatchSource = (void*)0;
+void* const _ZTV21IOUserClientMetaClass = (void*)0;
+void* const _ZTV21IOUserServerMetaClass = (void*)0;
+void* const _ZTV21OSCollectionMetaClass = (void*)0;
+void* const _ZTV21OSDictionaryMetaClass = (void*)0;
+void* const _ZTV21_IOBlockStorageDevice = (void*)0;
+void* const _ZTV24IOBufferMemoryDescriptor = (void*)0;
+void* const _ZTV24IODispatchQueueMetaClass = (void*)0;
+void* const _ZTV24OSSerializationMetaClass = (void*)0;
+void* const _ZTV25IODataQueueDispatchSource = (void*)0;
+void* const _ZTV25IODispatchSourceMetaClass = (void*)0;
+void* const _ZTV25IOInterruptDispatchSource = (void*)0;
+void* const _ZTV27IOMemoryDescriptorMetaClass = (void*)0;
+void* const _ZTV30IOTimerDispatchSourceMetaClass = (void*)0;
+void* const _ZTV30_IOBlockStorageDeviceMetaClass = (void*)0;
+void* const _ZTV33IOBufferMemoryDescriptorMetaClass = (void*)0;
+void* const _ZTV34IODataQueueDispatchSourceMetaClass = (void*)0;
+void* const _ZTV34IOInterruptDispatchSourceMetaClass = (void*)0;
+void* const _ZTV35IOServiceNotificationDispatchSource = (void*)0;
+void* const _ZTV44IOServiceNotificationDispatchSourceMetaClass = (void*)0;
+void* const _ZTV6OSData = (void*)0;
+void* const _ZTV7OSArray = (void*)0;
+void* const _ZTV8OSAction = (void*)0;
+void* const _ZTV8OSNumber = (void*)0;
+void* const _ZTV8OSObject = (void*)0;
+void* const _ZTV8OSString = (void*)0;
+void* const _ZTV9IOService = (void*)0;
+void* const _ZTV9OSBoolean = (void*)0;
+void* const gIOBufferMemoryDescriptorMetaClass = (void*)0;
+void* const gIODKDebug = (void*)0;
+void* const gIODMACommandMetaClass = (void*)0;
+void* const gIODataQueueDispatchSourceMetaClass = (void*)0;
+void* const gIODispatchQueueMetaClass = (void*)0;
+void* const gIODispatchSourceMetaClass = (void*)0;
+void* const gIOInterruptDispatchSourceMetaClass = (void*)0;
+void* const gIOMemoryDescriptorMetaClass = (void*)0;
+void* const gIOMemoryMapMetaClass = (void*)0;
+void* const gIOServiceMetaClass = (void*)0;
+void* const gIOServiceNotificationDispatchSourceMetaClass = (void*)0;
+void* const gIOTimerDispatchSourceMetaClass = (void*)0;
+void* const gIOUserClientMetaClass = (void*)0;
+void* const gIOUserServerMetaClass = (void*)0;
+void* const gOSActionMetaClass = (void*)0;
+void* const gOSArrayMetaClass = (void*)0;
+void* const gOSBooleanMetaClass = (void*)0;
+void* const gOSCollectionMetaClass = (void*)0;
+void* const gOSContainerMetaClass = (void*)0;
+void* const gOSDataMetaClass = (void*)0;
+void* const gOSDictionaryMetaClass = (void*)0;
+void* const gOSNumberMetaClass = (void*)0;
+void* const gOSObjectMetaClass = (void*)0;
+void* const gOSSerializationMetaClass = (void*)0;
+void* const gOSStringMetaClass = (void*)0;
+void* const g_IOBlockStorageDeviceMetaClass = (void*)0;
+void* const kOSBooleanFalse = (void*)0;
+void* const kOSBooleanTrue = (void*)0;

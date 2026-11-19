@@ -1,0 +1,229 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por CoreMotion. Valen NULL hasta que se implementen. */
+
+void* const CLAppResetChangedNotification = (void*)0;
+void* const CLAppStatusChangedNotification = (void*)0;
+void* const CLAuthStatusChangedNotification = (void*)0;
+void* const CLAuthorizationStatusChangedNotification = (void*)0;
+void* const CLDaemonShutdownNotification = (void*)0;
+void* const CLDaemonStartedNotification = (void*)0;
+void* const CLGnssBandsChangedNotification = (void*)0;
+void* const CLMotionSyncStoreLastUpdate = (void*)0;
+void* const CLShouldDisplayStatusBarIconChangedNotification = (void*)0;
+void* const CLTechStatusChangedNotification = (void*)0;
+void* const CMActivityData = (void*)0;
+void* const CMAnomalyDetectorEnabled = (void*)0;
+void* const CMAnomalyDetectorEvent = (void*)0;
+void* const CMAnomalyEventType = (void*)0;
+void* const CMAnomalySensorTestModeEnabled = (void*)0;
+void* const CMAuthorized = (void*)0;
+void* const CMAvailable = (void*)0;
+void* const CMCameraVcmActuatorId = (void*)0;
+void* const CMCompassCalibrationData = (void*)0;
+void* const CMDatabaseType = (void*)0;
+void* const CMDeviceHasOriginalBackCamera = (void*)0;
+void* const CMDyskinesiaResultsKey = (void*)0;
+void* const CMErrorDomain = (void*)0;
+void* const CMErrorMessage = (void*)0;
+void* const CMExerciseMinuteDataArray = (void*)0;
+void* const CMExerciseMinuteRecordId = (void*)0;
+void* const CMExerciseMinuteSourceId = (void*)0;
+void* const CMExerciseMinuteStartDate = (void*)0;
+void* const CMExtensions = (void*)0;
+void* const CMFallAWD = (void*)0;
+void* const CMFallAWD_isAWDLoggingEnabled = (void*)0;
+void* const CMFallAWD_isBackgroundAWDLoggingAllowed = (void*)0;
+void* const CMFallAWD_isBackgroundAWDLoggingEnabled = (void*)0;
+void* const CMFallBehavioralConfig = (void*)0;
+void* const CMFallConfig = (void*)0;
+void* const CMFallConfigUserAge = (void*)0;
+void* const CMFallConfigUserMets = (void*)0;
+void* const CMFallConfiguration = (void*)0;
+void* const CMFallConfiguration_isBridgeToggleEnabled = (void*)0;
+void* const CMFallConfiguration_isFallDetectionFeatureEnabled = (void*)0;
+void* const CMFallConfiguration_shouldDetectorBeRunning = (void*)0;
+void* const CMFallConfiguration_userStudyFallStatsEnabled = (void*)0;
+void* const CMFallConfiguration_userStudyPressureDataCollection = (void*)0;
+void* const CMFallDataCollectionConfigurationKey = (void*)0;
+void* const CMFallDefaults = (void*)0;
+void* const CMFallDefaults_fallDelayBeforeSendingSPUConfiguration = (void*)0;
+void* const CMFallDefaults_fallDelayBeforeShuttingDownAlgorithmsAfterLastClientDisconnect = (void*)0;
+void* const CMFallDefaults_fallDelayBeforeWristAndChargerGating = (void*)0;
+void* const CMFallDefaults_fallFullMslLoggingInSensorKitEnabled = (void*)0;
+void* const CMFallDefaults_fallMaximumOffWristDurationBeforeGatingAlert = (void*)0;
+void* const CMFallDefaults_fallMinimumOffChargerDurationBeforeGatingAlert = (void*)0;
+void* const CMFallDefaults_isHeartRateDataCollectionEnabled = (void*)0;
+void* const CMFallHDSCollection = (void*)0;
+void* const CMFallHDSCollection_isOptInDataLoggingAvailable = (void*)0;
+void* const CMFallHDSCollection_isOptInDataLoggingEnabled = (void*)0;
+void* const CMFallHDSCollection_isUnderRateLimit = (void*)0;
+void* const CMFallImpactAlertThreshold = (void*)0;
+void* const CMFallImpactLoggingHeartRateThreshold = (void*)0;
+void* const CMFallImpactLoggingHighResolutionSensorDataThreshold = (void*)0;
+void* const CMFallImpactLoggingStatsThreshold = (void*)0;
+void* const CMFallInternalMetricState = (void*)0;
+void* const CMFallInternalNotifierState = (void*)0;
+void* const CMFallLastReplyAopTimestamp = (void*)0;
+void* const CMFallOptInsAndProfiles = (void*)0;
+void* const CMFallOptInsAndProfiles_fallAdditionalProfileLoggingEnabled = (void*)0;
+void* const CMFallOptInsAndProfiles_isBackgroundSensorDataLoggingAllowed = (void*)0;
+void* const CMFallOptInsAndProfiles_isImproveHealthAndFitnessOptInEnabled = (void*)0;
+void* const CMFallOptInsAndProfiles_isTapToRadarFallSubmissionAllowed = (void*)0;
+void* const CMFallOptInsAndProfiles_isTapToRadarNearFallSubmissionAllowed = (void*)0;
+void* const CMFallOptInsAndProfiles_isTapToRadarSubmissionAllowed = (void*)0;
+void* const CMFallOptInsAndProfiles_lastFallAdditionalProfileLoggingEnabled = (void*)0;
+void* const CMFallSetStatsEnabled = (void*)0;
+void* const CMFallSetStatsNameOfCurrentFile = (void*)0;
+void* const CMFallSetStatsNumberOfAvailableFiles = (void*)0;
+void* const CMFallSetStatsSizeOfCurrentFile = (void*)0;
+void* const CMFallState = (void*)0;
+void* const CMFallState_isSensorKitLoggingEnabled = (void*)0;
+void* const CMFallState_isSensorRecordingEnabled = (void*)0;
+void* const CMFallState_lastGatedAnomalyAOPTimestamp = (void*)0;
+void* const CMFallStatsMode = (void*)0;
+void* const CMFallStatsSensorRecordingActive = (void*)0;
+void* const CMFallStatsSimulateFall = (void*)0;
+void* const CMFallStatsUserStudyPressureDataCollection = (void*)0;
+void* const CMFileSize = (void*)0;
+void* const CMFilteredElevationKeySample = (void*)0;
+void* const CMFitnessMachineDataRecord = (void*)0;
+void* const CMHealthAssessmentFromDateKey = (void*)0;
+void* const CMHealthAssessmentToDateKey = (void*)0;
+void* const CMMetMinutesArray = (void*)0;
+void* const CMMotionActivityData = (void*)0;
+void* const CMMotionActivityDataArray = (void*)0;
+void* const CMMotionActivityStartTime = (void*)0;
+void* const CMMotionActivityStopTime = (void*)0;
+void* const CMMotionAlarmKey = (void*)0;
+void* const CMMotionStateSim = (void*)0;
+void* const CMMotionStateSimResult = (void*)0;
+void* const CMMotionStateSimState = (void*)0;
+void* const CMMovementDisorderLastProcessedKey = (void*)0;
+void* const CMMovementDisorderMonitorKinesiasExpirationKey = (void*)0;
+void* const CMNatalimeterSetUserAgeYr = (void*)0;
+void* const CMNatalimeterSetUserBiologicalSex = (void*)0;
+void* const CMNatalimeterSetUserCondition = (void*)0;
+void* const CMNatalimeterSetUserHeightMeter = (void*)0;
+void* const CMNatalimeterSetUserHrmin = (void*)0;
+void* const CMNatalimeterSetUserHrminReset = (void*)0;
+void* const CMNatalimeterSetUserHronset = (void*)0;
+void* const CMNatalimeterSetUserOnsetVo2max = (void*)0;
+void* const CMNatalimeterSetUserPal = (void*)0;
+void* const CMNatalimeterSetUserRunVo2max = (void*)0;
+void* const CMNatalimeterSetUserVo2max = (void*)0;
+void* const CMNatalimeterSetUserVo2maxReset = (void*)0;
+void* const CMNatalimeterSetUserWeightKG = (void*)0;
+void* const CMNatalimetryNatalieData = (void*)0;
+void* const CMNatalimetryNatalieDataArray = (void*)0;
+void* const CMNatalimetryNatalieDataBasalNatalies = (void*)0;
+void* const CMNatalimetryNatalieDataMets = (void*)0;
+void* const CMNatalimetryNatalieDataNatalies = (void*)0;
+void* const CMNatalimetryNatalieDataSourceId = (void*)0;
+void* const CMNatalimetryNatalieDataStartDate = (void*)0;
+void* const CMNatalimetryRecordId = (void*)0;
+void* const CMNatalimetrySessionId = (void*)0;
+void* const CMOdometerDataObject = (void*)0;
+void* const CMOdometerGpsAvailability = (void*)0;
+void* const CMOnBodyStatusData = (void*)0;
+void* const CMOnBodyStatusManagerAngleMetricThreshold = (void*)0;
+void* const CMOnBodyStatusManagerClassifierMaxHighPower = (void*)0;
+void* const CMOnBodyStatusManagerClassifierMaxLowPower = (void*)0;
+void* const CMOnBodyStatusManagerClassifierMinLowPower = (void*)0;
+void* const CMOnBodyStatusManagerClassifierTheta0 = (void*)0;
+void* const CMOnBodyStatusManagerClassifierTheta1 = (void*)0;
+void* const CMOnBodyStatusManagerClassifierTheta2 = (void*)0;
+void* const CMOnBodyStatusManagerClassifierTheta3 = (void*)0;
+void* const CMOnBodyStatusManagerClassifierTheta4 = (void*)0;
+void* const CMOnBodyStatusManagerClassifierTheta5 = (void*)0;
+void* const CMOnBodyStatusManagerConfidenceThreshold = (void*)0;
+void* const CMOnBodyStatusManagerHighBandStart = (void*)0;
+void* const CMOnBodyStatusManagerHighBandStop = (void*)0;
+void* const CMOnBodyStatusManagerLowBandStart = (void*)0;
+void* const CMOnBodyStatusManagerLowBandStop = (void*)0;
+void* const CMOnBodyStatusManagerManufacturer = (void*)0;
+void* const CMOnBodyStatusManagerMedianFilterSize = (void*)0;
+void* const CMOnBodyStatusManagerOddsThreshold = (void*)0;
+void* const CMOnBodyStatusManagerUseAngleOverride = (void*)0;
+void* const CMOnBodyStatusManagerUseHysteresis = (void*)0;
+void* const CMOnBodyStatusManagerWakeThreshold = (void*)0;
+void* const CMOverrideResult = (void*)0;
+void* const CMOverrideSidebandOverride = (void*)0;
+void* const CMPedometerCalibrationBins = (void*)0;
+void* const CMPedometerCalibrationTypeId = (void*)0;
+void* const CMPedometerDataArray = (void*)0;
+void* const CMPedometerDataObject = (void*)0;
+void* const CMPedometerEntryCount = (void*)0;
+void* const CMPedometerEventKey = (void*)0;
+void* const CMPedometerFetchRemoteCalibrations = (void*)0;
+void* const CMPedometerSpeedSum = (void*)0;
+void* const CMPedometerStartTime = (void*)0;
+void* const CMPedometerStopTime = (void*)0;
+void* const CMReturnCode = (void*)0;
+void* const CMSedentaryTimerAlarmDataKey = (void*)0;
+void* const CMSedentaryTimerAutoRescheduleKey = (void*)0;
+void* const CMSedentaryTimerErrorMessageKey = (void*)0;
+void* const CMSedentaryTimerIsArmedKey = (void*)0;
+void* const CMSedentaryTimerPeriodIntervalKey = (void*)0;
+void* const CMSedentaryTimerReminderIntervalKey = (void*)0;
+void* const CMSedentaryTimerStartTimeKey = (void*)0;
+void* const CMSidebandSensorFusionEnable = (void*)0;
+void* const CMSidebandSensorFusionLatency = (void*)0;
+void* const CMSidebandSensorFusionSnoop = (void*)0;
+void* const CMSidebandSensorFusionSuccess = (void*)0;
+void* const CMSignificantElevationKeyQueryTimeRange = (void*)0;
+void* const CMSignificantElevationKeySample = (void*)0;
+void* const CMSkiKeyDataArray = (void*)0;
+void* const CMSkiKeyDataRecord = (void*)0;
+void* const CMSpringKeyDataArray = (void*)0;
+void* const CMSpringKeyDataRecord = (void*)0;
+void* const CMStateSidebandState = (void*)0;
+void* const CMSwimKeyDataArray = (void*)0;
+void* const CMSwimKeyDataRecord = (void*)0;
+void* const CMTimeRangeKey = (void*)0;
+void* const CMTremorResultsKey = (void*)0;
+void* const CMVO2MaxInputsArray = (void*)0;
+void* const CMVO2MaxInputsRecord = (void*)0;
+void* const CMVehicleConnectionEndTime = (void*)0;
+void* const CMVehicleConnectionStartTime = (void*)0;
+void* const CMVehicleStateDeviceId = (void*)0;
+void* const CMVehicleStateDeviceType = (void*)0;
+void* const CMVehicleStateIsVehicle = (void*)0;
+void* const CMVehicularHintsKey = (void*)0;
+void* const CMVehicularOperatorStateKey = (void*)0;
+void* const CMVehicularStateKey = (void*)0;
+void* const CMWorkoutAttributes = (void*)0;
+void* const CMWorkoutEventDate = (void*)0;
+void* const CMWorkoutMetsDataKey = (void*)0;
+void* const CMWorkoutSessionIdKey = (void*)0;
+void* const CMWorkoutTimeout = (void*)0;
+void* const kCLCommonLocationAlwaysAndWhenInUseUsageDescriptionKey = (void*)0;
+void* const kCLCommonLocationAlwaysUsageDescriptionKey = (void*)0;
+void* const kCLCommonLocationUsageDescriptionKey = (void*)0;
+void* const kCLCommonLocationWhenInUseUsageDescriptionKey = (void*)0;
+void* const kCLCommonWKRunsIndependentlyOfCompanionAppKey = (void*)0;
+void* const kCLCommonWKWatchOnlyKey = (void*)0;
+void* const kCMVehicleConnectedNotification = (void*)0;
+void* const kCMVehicleDisconnectedNotification = (void*)0;
+void* const kCMVehicleExitNotification = (void*)0;
+void* const kCMVehicularStateChangedNotification = (void*)0;
+void* const kStrideCalibrationDataBinsKey_Deprecated = (void*)0;

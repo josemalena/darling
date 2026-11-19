@@ -1,0 +1,8 @@
+$ld$install_name$os10.10$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary
+$ld$install_name$os10.11$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary
+$ld$install_name$os10.12$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary
+$ld$install_name$os10.13$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary
+$ld$install_name$os10.6$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary
+$ld$install_name$os10.7$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary
+$ld$install_name$os10.8$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary
+$ld$install_name$os10.9$/Library/Frameworks/iTunesLibrary.framework/iTunesLibrary

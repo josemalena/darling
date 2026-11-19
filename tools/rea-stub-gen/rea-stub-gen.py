@@ -65,6 +65,8 @@ FUNC_TYPES = set("TtWw")
 IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 VERSION_RE = re.compile(r"Versions/([^/]+)/")
 CURRENT_RE = re.compile(r"current version ([0-9][0-9.]*)")
+
+RESERVED = {"_assert_rtn", "__assert_rtn"}
 COMPAT_RE = re.compile(r"compatibility version ([0-9][0-9.]*)")
 
 
@@ -135,7 +137,7 @@ def classify(symbols):
                 classes.append(bare[len("OBJC_CLASS_$_"):])
             continue
 
-        if bare.startswith(("_objc_", "_mh_")):
+        if bare.startswith(("_objc_", "_mh_")) or bare in RESERVED:
             skipped.append(bare)
             continue
 
