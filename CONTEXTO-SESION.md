@@ -21,6 +21,11 @@ léelo primero. Esto es el estado del trabajo en curso.
   CONTEXTO-SESION.md (estado del trabajo), NOTAS-FORK.md (lo permanente:
   trampas, decisiones y mediciones) y se hace commit local por pathspec. Push
   sigue solo con su sí.
+- **Regla nueva de José (18-11-2026):** antes de que se acaben los tokens,
+  guardar. En la práctica: no dejar trabajo solo en la cabeza ni en la
+  conversación; al cerrar cada paso, cerrar el bloque con las dos notas
+  actualizadas y su commit, y no empezar algo grande sin ese respaldo. Si el
+  contexto se ve apretado, se guarda primero y se sigue después.
 - Darling: toda llamada con `< /dev/null > archivo 2>&1`; `darling shutdown`
   solo sin clientes vivos (revisar con `pgrep -a -f 'darling-instalado/bin/darling '`
   y que no haya un `darling shell` de José). Displays míos: :78 (Xvfb con
