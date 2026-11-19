@@ -341,11 +341,27 @@ el host (Linux), no estimado.
   for …)`. Tomar `parts[-1]` mete el paréntesis en el nombre (`CRImage)`) y
   rompe el ObjC. Se saltan las líneas `U` e `I` y se valida todo nombre de
   clase. Afectó solo a CoreRecognition y WebKitLegacy de iOSSupport.
+- **Privados completos:** 773 de 848 (los que tienen binario) en
+  `src/private-frameworks`, todos con `TARGET_NAME <N>_priv` y rc=0. Tres
+  choques reales justificaron el sufijo: `MobileKeyBag` (lib estática de
+  `src/MobileKeyBag`), `ScreenReader` y `UniversalAccess` (dylibs de
+  `/usr/lib`). Se genera con `--source private --include-installed
+  --existing-only --force`; `--force` solo, sobrescribe módulos escritos a
+  mano del repo (por eso `--existing-only` no es opcional en una resiembra).
+- **Símbolos provistos:** `provided_symbols()` lee también
+  `System/Library/{,Private}Frameworks`; sin eso reventaban `CGPointZero`,
+  `CGRectUnion`, `kSecRandomDefault`. A `RESERVED` se sumaron libc
+  (`memcmp`, `strlen`, `malloc`…) y los prefijos `oid`/`DER`, que ya vienen
+  tipados en los headers de AppleImage4.
+- **Trampa de build:** una sola invocación de `make` con los 773 targets no
+  termina en una hora aunque todo esté al día (los targets de CMake se
+  visitan uno por uno). Partirlo en tandas de ~175 con `sed -n a,bp`.
 - Estado del 18-11: 62 públicos generados y compilando (rc=0), 98.0% de los
   símbolos enlazables fuera de los solo-Swift; 40 privados de los más usados
   por las apps, también rc=0, 99.95% de los enlazables; 92 dylibs de
-  `/usr/lib` en `src/libstubs`, rc=0, 95.0%; 147 de iOSSupport, rc=0. Faltan
-  instalar los cuatro grupos (`cmake --install build --component gui_stubs`).
+  `/usr/lib` en `src/libstubs`, rc=0, 95.0%; 147 de iOSSupport, rc=0; 773
+  privados, rc=0. Faltan instalar los grupos
+  (`cmake --install build --component gui_stubs`).
 
 ### Cómo se escribe un stub en este repo
 

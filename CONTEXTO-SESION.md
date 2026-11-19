@@ -1032,6 +1032,22 @@ Hecho en esta pasada:
   no tiene binario, es reexport de `UIKitCore`) y compilando **rc=0**. El
   generador gana `--iossupport`: pone `IOSSUPPORT` en CMake y usa
   `TARGET_NAME <N>_ios` para no chocar con los frameworks homónimos de macOS.
+- Privados de macOS: **773 frameworks** en `src/private-frameworks` (los 40
+  de más uso de las apps + 733 del resto de Catalina), todos compilando
+  rc=0 en cuatro tandas. Todos llevan `TARGET_NAME <N>_priv`: sin eso chocan
+  con `MobileKeyBag` (lib estática del core), `ScreenReader` y
+  `UniversalAccess` (dylibs de `/usr/lib`).
+- `provided_symbols()` ahora también lee los frameworks instalados
+  (`System/Library/{,Private}Frameworks`), no solo `/usr/lib`. Eso quitó los
+  choques de `CGPointZero`, `CGRectUnion`, `kSecRandomDefault` y compañía.
+  Se añadieron a `RESERVED` las funciones de libc (`memcmp`, `strlen`…) y los
+  prefijos `oid`/`DER` (los OID de DER ya vienen tipados en los headers).
+- Trampa de build: `make` con los 773 targets en una sola orden no termina
+  dentro de una hora aunque no haya errores; hay que partirlo en tandas
+  (`sed -n a,bp /tmp/priv-targets.txt`) o usar `--existing-only` con
+  `--include-installed` para regenerar sin perder los ya hechos.
+  `--force` a secas sobrescribe módulos del repo, así que solo con esas dos
+  banderas.
 - Trampa nueva: `llvm-nm` marca los imports con `I` y un texto
   «(indirect for …)»; tomarlo como definición metía clases con `)` en el
   nombre (`CRImage)`). Se saltan las líneas `I` y se valida el nombre de clase.
