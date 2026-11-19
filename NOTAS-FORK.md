@@ -331,11 +331,21 @@ el host (Linux), no estimado.
   headers de Darling declaran con tipo real (`const DERItem`, `bool`), y el
   «redefinition with a different type» no se arregla con el filtro de libc.
   Se dejaron fuera a propósito.
+- **iOSSupport** (`System/iOSSupport/System/Library/...`): 147 frameworks
+  (39 públicos + 108 privados) en `src/iossupport-frameworks`, todos rc=0.
+  `add_framework` acepta `IOSSUPPORT` y `TARGET_NAME`; sin `TARGET_NAME` choca
+  con los homónimos de macOS (`AVKit`, `AuthKitUI`, `BusinessChat`…). Se usa
+  `<Nombre>_ios`. El `UIKit.framework` público no tiene binario (es reexport de
+  `UIKitCore`), por eso el conteo público baja a 39.
+- **Trampa de `llvm-nm`:** los imports salen como `I _OBJC_CLASS_$_X (indirect
+  for …)`. Tomar `parts[-1]` mete el paréntesis en el nombre (`CRImage)`) y
+  rompe el ObjC. Se saltan las líneas `U` e `I` y se valida todo nombre de
+  clase. Afectó solo a CoreRecognition y WebKitLegacy de iOSSupport.
 - Estado del 18-11: 62 públicos generados y compilando (rc=0), 98.0% de los
   símbolos enlazables fuera de los solo-Swift; 40 privados de los más usados
   por las apps, también rc=0, 99.95% de los enlazables; 92 dylibs de
-  `/usr/lib` en `src/libstubs`, rc=0, 95.0%. Faltan instalar los tres grupos
-  (`cmake --install build --component gui_stubs`).
+  `/usr/lib` en `src/libstubs`, rc=0, 95.0%; 147 de iOSSupport, rc=0. Faltan
+  instalar los cuatro grupos (`cmake --install build --component gui_stubs`).
 
 ### Cómo se escribe un stub en este repo
 

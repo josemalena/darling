@@ -1027,6 +1027,15 @@ Hecho en esta pasada:
   los headers y no se pueden redefinir como `void* const`. Son de bajo valor
   (van con Security/AppleImage4); quedan fuera por ahora.
 
+- `/System/iOSSupport`: 147 frameworks generados en
+  `src/iossupport-frameworks` (39 públicos y 108 privados; el público `UIKit`
+  no tiene binario, es reexport de `UIKitCore`) y compilando **rc=0**. El
+  generador gana `--iossupport`: pone `IOSSUPPORT` en CMake y usa
+  `TARGET_NAME <N>_ios` para no chocar con los frameworks homónimos de macOS.
+- Trampa nueva: `llvm-nm` marca los imports con `I` y un texto
+  «(indirect for …)»; tomarlo como definición metía clases con `)` en el
+  nombre (`CRImage)`). Se saltan las líneas `I` y se valida el nombre de clase.
+
 Falta instalar (lo hace José, sin clientes vivos):
 
     sudo cmake --install build --component gui_stubs
