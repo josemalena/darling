@@ -974,21 +974,46 @@ Hecho:
   de los stubs ya existentes (CoreImage, ShazamKit, UniformTypeIdentifiers,
   UIFoundation, Calculate, OAuth, SpeechDictionary, SpeechObjects).
 
-En curso: el generador de stubs (headers, `.m`, constantes, clases ObjC,
-`CMakeLists.txt`, symlinks del SDK y versiones dyld) alimentado por REA +
-LLVM/cctools. **Todavía no hay script escrito en el repo.**
+Generador terminado y estrenado: `tools/rea-stub-gen/rea-stub-gen.py`.
+Lee el Mach-O con `llvm-nm-18`/`llvm-otool-18`, saca versión A y versiones
+dyld, y escribe `CMakeLists.txt`, header, constantes, funciones y clases ObjC.
+Tiene modo individual (`--macho`) y por lote (`--catalina-root`), con
+`--dry-run`, `--only`, `--limit`, `--darling-root` y `--force`.
 
-Sin hacer: ninguna compilación, ningún install, ningún cambio en `build/` ni
-en el prefijo. Nada tocado de Darling, Cocotron, Foundation ni xnu.
+Hecho en esta pasada:
+
+- 62 frameworks públicos de Catalina generados en `src/frameworks` y
+  registrados en el bloque `COMPONENT_gui_stubs` del CMakeLists.
+- `cmake .` + `make -j2` de los 62: **rc=0**, todos compilan y enlazan. Dos
+  choques resueltos: `___assert_rtn` que exporta DriverKit (va en `RESERVED`)
+  y el chmod del script.
+- Cobertura contra Apple (símbolos definidos): **24,014 de 24,515 = 98.0%**
+  fuera de los cuatro frameworks solo-Swift. Todo lo que falta son
+  `_OBJC_IVAR_$_` (no se generan ivars), no símbolos enlazables.
+- Se saltaron a propósito los 7 públicos que son puros reexports (`GameKit`,
+  `CoreMIDIServer`, `IMServicePlugIn`, `LinkPresentation`, `MetricKit`,
+  `NetworkExtension`, `System`) y los 3 sin binario (`CoreAudioTypes`,
+  `Kernel`, `SafariServices`).
+- `Combine`, `CryptoKit`, `RealityKit` y `SwiftUI` solo aportan sus clases
+  ObjC visibles (2–30 símbolos); el resto es Swift manglado y queda pendiente.
+
+Falta instalar (lo hace José, sin clientes vivos):
+
+    sudo cmake --install build --component gui_stubs
+
+Sin hacer: ningún install todavía, nada tocado de Darling, Cocotron,
+Foundation ni xnu.
 
 Siguientes pasos:
 
-1. Escribir el generador (propuesta: `tools/rea-stub-gen/`).
-2. Generar los 69 frameworks públicos faltantes con binario, priorizados por
-   las apps, integrarlos en `src/frameworks` y su CMakeLists.
-3. Seguir con privados y `/usr/lib` por demanda real de las apps.
-4. Dejar para el final la infraestructura multi-versión (Monterey, Sequoia,
-   macOS 15).
+1. José instala el componente `gui_stubs` y se prueba una app que pidiera
+   alguno de estos frameworks.
+2. Privados priorizados por las apps (top: AOSAccounts, SoftwareUpdate, AOSUI,
+   MediaRemote, SystemAdministration, CommerceKit, AppleMediaServices,
+   Intents, ApplePushService, UIKit de iOSSupport). Van a
+   `src/private-frameworks` con `--source private`.
+3. `/usr/lib` (99 dylibs) y `/System/iOSSupport` después, por demanda real.
+4. Infraestructura multi-versión (Monterey, Sequoia, macOS 15) al final.
 
 Coordinación: `build/` y el prefijo de pruebas son de Darling/Infra; antes de
 compilar o instalar hay que pedir turno. Sin sudo, sin push.

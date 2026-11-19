@@ -295,6 +295,30 @@ el host (Linux), no estimado.
   `src/frameworks/JavaRuntimeSupport` y
   `src/private-frameworks/CoreSimulator`.
 
+### El generador `tools/rea-stub-gen/rea-stub-gen.py`
+
+- Uso individual:
+  `python3 tools/rea-stub-gen/rea-stub-gen.py --macho <binario> --name <N> --out src/frameworks`.
+- Por lote contra Catalina, saltando lo que ya está en el Darling instalado:
+  `--catalina-root <raiz> --darling-root <prefix>/libexec/darling --dry-run`.
+- Clasifica por el tipo de `llvm-nm-18`: `T/t/W/w` son funciones, `D/d/S/s/B/b/C/c/G/g/R/r`
+  son datos, `_OBJC_CLASS_$_` son clases; `_OBJC_METACLASS_$_`,
+  `_OBJC_IVAR_$_`, `_OBJC_EHTYPE_$_` y `_OBJC_PROTOCOL_$_` se saltan.
+- Los símbolos con un guion bajo extra (`__CSDecodeObject`, C++ `__ZN…`) sí se
+  generan: en C se escribe el nombre sin el primer `_` y el símbolo Mach-O sale
+  igual. Solo se saltan `_objc_`, `_mh_` y `RESERVED`.
+- **Trampa:** `DriverKit` exporta `___assert_rtn`; definirlo choca con
+  `stdlib.h` («conflicting types»). Está en `RESERVED` y se salta.
+- Las clases se emiten con firma `"@@:"` y `[anInvocation setReturnValue:&result]`
+  con `result = nil`, para no dejar basura en métodos que devuelven objeto.
+- **Los ivars no se generan.** Los `_OBJC_IVAR_$_Clase.ivar` de Apple no hacen
+  falta para enlazar; una app no referencia ivars de otro framework por
+  símbolo, usa el layout de la clase. Por eso la cobertura nunca llega al 100%.
+- Solo-Swift (`Combine`, `CryptoKit`, `RealityKit`, `SwiftUI`) genera únicamente
+  las clases ObjC visibles; los símbolos `_$s…` no son stubs válidos en C.
+- Estado del 18-11: 62 frameworks públicos generados y compilando (rc=0);
+  98.0% de los símbolos enlazables fuera de los solo-Swift. Faltan instalar.
+
 ### Cómo se escribe un stub en este repo
 
 - Framework nuevo: `src/frameworks/<Nombre>/` o
