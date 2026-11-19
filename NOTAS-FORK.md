@@ -316,8 +316,16 @@ el host (Linux), no estimado.
   símbolo, usa el layout de la clase. Por eso la cobertura nunca llega al 100%.
 - Solo-Swift (`Combine`, `CryptoKit`, `RealityKit`, `SwiftUI`) genera únicamente
   las clases ObjC visibles; los símbolos `_$s…` no son stubs válidos en C.
-- Estado del 18-11: 62 frameworks públicos generados y compilando (rc=0);
-  98.0% de los símbolos enlazables fuera de los solo-Swift. Faltan instalar.
+- **Apple reexporta símbolos de libc** en algunos frameworks privados:
+  CalendarFoundation define `ctime`, `localtime`, `mktime`, `tzname`, `tzset`…
+  Eso choca con `time.h` al generar el stub. Solución: `provided_symbols()`
+  lee los `.dylib` de `usr/lib` y `usr/lib/system` del Darling instalado y
+  salta todo símbolo que Darling ya trae (`--darling-root` o
+  `--exclude-symbols-from`). Sirve igual para AppSupport (`utf8_*`).
+- Estado del 18-11: 62 públicos generados y compilando (rc=0), 98.0% de los
+  símbolos enlazables fuera de los solo-Swift; 40 privados de los más usados
+  por las apps, también rc=0, 99.95% de los enlazables. Faltan instalar los
+  dos grupos (`cmake --install build --component gui_stubs`).
 
 ### Cómo se escribe un stub en este repo
 

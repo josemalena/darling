@@ -997,6 +997,26 @@ Hecho en esta pasada:
 - `Combine`, `CryptoKit`, `RealityKit` y `SwiftUI` solo aportan sus clases
   ObjC visibles (2–30 símbolos); el resto es Swift manglado y queda pendiente.
 
+- 40 frameworks privados priorizados por las apps generados en
+  `src/private-frameworks` y registrados: AOSAccounts, AOSUI, SoftwareUpdate,
+  MediaRemote, SystemAdministration, CommerceKit, AppleMediaServices,
+  ApplePushService, OnBoardingKit, DFRFoundation, Suggestions, CoreSuggestions,
+  IntlPreferences, CoreRecents, MessagesKit, TelephonyUtilities, Sharing,
+  MediaControlSender, AOSKit, RemoteServiceDiscovery, IASUtilities, LoginUIKit,
+  StoreFoundation, FamilyCircle, CalendarFoundation, iCalendar, CalendarUI,
+  ContactsAutocomplete(UI), SAObjects, SocialAppsCore, CoreDuet, AppSupport,
+  DesktopServicesPriv, FamilyControls, AppleIDSSOAuthentication,
+  DisplayServices, AskPermission, GeoKit, CalendarUIKit, EmailAddressing,
+  AccountsUI, RTTUtilities, Backup (40 nombres únicos tras solaparse).
+- `make -j2` de los 40: **rc=0**. Cobertura de símbolos enlazables:
+  **24,144 de 24,157 = 99.95%**; los 13 que faltan son a propósito
+  (`ctime`, `localtime`, `tzset`… de CalendarFoundation y `utf8_*` de
+  AppSupport), más 2,095 ivars que no se generan.
+- Nuevo en el generador: `provided_symbols()` lee `usr/lib` y
+  `usr/lib/system` del Darling instalado (`--darling-root` o
+  `--exclude-symbols-from`) y no repite símbolos que Darling ya trae. Así se
+  acabaron los choques de tipos con `time.h`.
+
 Falta instalar (lo hace José, sin clientes vivos):
 
     sudo cmake --install build --component gui_stubs
@@ -1007,12 +1027,10 @@ Foundation ni xnu.
 Siguientes pasos:
 
 1. José instala el componente `gui_stubs` y se prueba una app que pidiera
-   alguno de estos frameworks.
-2. Privados priorizados por las apps (top: AOSAccounts, SoftwareUpdate, AOSUI,
-   MediaRemote, SystemAdministration, CommerceKit, AppleMediaServices,
-   Intents, ApplePushService, UIKit de iOSSupport). Van a
-   `src/private-frameworks` con `--source private`.
-3. `/usr/lib` (99 dylibs) y `/System/iOSSupport` después, por demanda real.
+   alguno de estos frameworks (Calculator y TextEdit no deben cambiar).
+2. Resto de privados: la lista completa son 790; seguir por demanda real de
+   apps, no de golpe.
+3. `/usr/lib` (99 dylibs) y `/System/iOSSupport` (150 frameworks) después.
 4. Infraestructura multi-versión (Monterey, Sequoia, macOS 15) al final.
 
 Coordinación: `build/` y el prefijo de pruebas son de Darling/Infra; antes de
