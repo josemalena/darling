@@ -1017,6 +1017,16 @@ Hecho en esta pasada:
   `--exclude-symbols-from`) y no repite símbolos que Darling ya trae. Así se
   acabaron los choques de tipos con `time.h`.
 
+- `/usr/lib`: modo dylib nuevo en el generador (`--kind lib`). 92 dylibs
+  generadas en `src/libstubs` (targets de `add_darling_library`, install name
+  `/usr/lib/<archivo>`), registradas en `src/CMakeLists.txt` y compilando
+  **rc=0**. Cobertura 16,829/17,707 = 95.0%; lo que falta es lo que ya trae
+  Darling (libc++, crashreporter) y 253 de `libboringssl`.
+- Se descartaron `libimg4.dylib` y `libimg4_development.dylib`: sus símbolos
+  DER (`oidCommonName`, `DEROidCompare`…) ya están declarados con otro tipo en
+  los headers y no se pueden redefinir como `void* const`. Son de bajo valor
+  (van con Security/AppleImage4); quedan fuera por ahora.
+
 Falta instalar (lo hace José, sin clientes vivos):
 
     sudo cmake --install build --component gui_stubs
@@ -1030,7 +1040,7 @@ Siguientes pasos:
    alguno de estos frameworks (Calculator y TextEdit no deben cambiar).
 2. Resto de privados: la lista completa son 790; seguir por demanda real de
    apps, no de golpe.
-3. `/usr/lib` (99 dylibs) y `/System/iOSSupport` (150 frameworks) después.
+3. `/System/iOSSupport` (40 Frameworks + 110 PrivateFrameworks) después.
 4. Infraestructura multi-versión (Monterey, Sequoia, macOS 15) al final.
 
 Coordinación: `build/` y el prefijo de pruebas son de Darling/Infra; antes de

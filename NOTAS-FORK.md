@@ -322,10 +322,20 @@ el host (Linux), no estimado.
   lee los `.dylib` de `usr/lib` y `usr/lib/system` del Darling instalado y
   salta todo símbolo que Darling ya trae (`--darling-root` o
   `--exclude-symbols-from`). Sirve igual para AppSupport (`utf8_*`).
+- **Trampa de nombres:** un `.dylib` produce target con el nombre sin `lib` y
+  sin `.dylib`; los puntos se vuelven `_` (`libecpg.6.5.dylib` → `ecpg_6_5`).
+  El binario sale bien porque `add_darling_library` pone `PREFIX lib` y
+  `SUFFIX .dylib`.
+- **`libimg4.dylib` y `libimg4_development.dylib` no se pueden stubear tal
+  cual:** exportan datos DER (`oidCommonName`, `DEROidCompare`…) que los
+  headers de Darling declaran con tipo real (`const DERItem`, `bool`), y el
+  «redefinition with a different type» no se arregla con el filtro de libc.
+  Se dejaron fuera a propósito.
 - Estado del 18-11: 62 públicos generados y compilando (rc=0), 98.0% de los
   símbolos enlazables fuera de los solo-Swift; 40 privados de los más usados
-  por las apps, también rc=0, 99.95% de los enlazables. Faltan instalar los
-  dos grupos (`cmake --install build --component gui_stubs`).
+  por las apps, también rc=0, 99.95% de los enlazables; 92 dylibs de
+  `/usr/lib` en `src/libstubs`, rc=0, 95.0%. Faltan instalar los tres grupos
+  (`cmake --install build --component gui_stubs`).
 
 ### Cómo se escribe un stub en este repo
 
