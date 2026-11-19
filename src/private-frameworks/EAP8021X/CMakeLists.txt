@@ -1,0 +1,30 @@
+project(EAP8021X)
+
+remove_sdk_framework(EAP8021X PRIVATE)
+
+set(DYLIB_COMPAT_VERSION "1.0.0")
+set(DYLIB_CURRENT_VERSION "1.0.0")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(EAP8021X PRIVATE
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/EAP8021X"
+)
+
+
+add_framework(EAP8021X
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME EAP8021X_priv
+	PRIVATE
+
+	SOURCES
+		src/EAP8021XConstants.m
+		src/EAP8021XFunctions.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

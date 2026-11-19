@@ -1,0 +1,30 @@
+project(DCERPC)
+
+remove_sdk_framework(DCERPC PRIVATE)
+
+set(DYLIB_COMPAT_VERSION "1.0.0")
+set(DYLIB_CURRENT_VERSION "69.0.0")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(DCERPC PRIVATE
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/DCERPC"
+)
+
+
+add_framework(DCERPC
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME DCERPC_priv
+	PRIVATE
+
+	SOURCES
+		src/DCERPCConstants.m
+		src/DCERPCFunctions.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

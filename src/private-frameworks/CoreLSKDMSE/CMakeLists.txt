@@ -1,0 +1,29 @@
+project(CoreLSKDMSE)
+
+remove_sdk_framework(CoreLSKDMSE PRIVATE)
+
+set(DYLIB_COMPAT_VERSION "1.0.0")
+set(DYLIB_CURRENT_VERSION "4.9.2")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(CoreLSKDMSE PRIVATE
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/CoreLSKDMSE"
+)
+
+
+add_framework(CoreLSKDMSE
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME CoreLSKDMSE_priv
+	PRIVATE
+
+	SOURCES
+		src/CoreLSKDMSEFunctions.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

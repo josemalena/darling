@@ -16,6 +16,7 @@ add_framework(Sharing
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME Sharing_priv
 	PRIVATE
 
 	SOURCES

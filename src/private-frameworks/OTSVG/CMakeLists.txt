@@ -1,0 +1,29 @@
+project(OTSVG)
+
+remove_sdk_framework(OTSVG PRIVATE)
+
+set(DYLIB_COMPAT_VERSION "0.0.0")
+set(DYLIB_CURRENT_VERSION "0.0.0")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(OTSVG PRIVATE
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/OTSVG"
+)
+
+
+add_framework(OTSVG
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME OTSVG_priv
+	PRIVATE
+
+	SOURCES
+		src/OTSVGFunctions.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

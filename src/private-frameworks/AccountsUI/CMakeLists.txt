@@ -16,11 +16,10 @@ add_framework(AccountsUI
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AccountsUI_priv
 	PRIVATE
 
 	SOURCES
-		src/AccountsUIConstants.m
-		src/AccountsUIFunctions.m
 		src/AccountsUIClasses.m
 
 	DEPENDENCIES

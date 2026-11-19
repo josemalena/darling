@@ -16,11 +16,10 @@ add_framework(AOSUI
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AOSUI_priv
 	PRIVATE
 
 	SOURCES
-		src/AOSUIConstants.m
-		src/AOSUIFunctions.m
 		src/AOSUIClasses.m
 
 	DEPENDENCIES

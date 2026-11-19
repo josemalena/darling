@@ -1,0 +1,8 @@
+_ZTINSt3__117bad_function_callE
+_ZTISt11logic_error
+_ZTISt12length_error
+_ZTISt9exception
+_ZTSNSt3__117bad_function_callE
+_ZTSSt11logic_error
+_ZTSSt12length_error
+_ZTSSt9exception

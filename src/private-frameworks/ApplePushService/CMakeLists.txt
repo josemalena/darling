@@ -16,11 +16,10 @@ add_framework(ApplePushService
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME ApplePushService_priv
 	PRIVATE
 
 	SOURCES
-		src/ApplePushServiceConstants.m
-		src/ApplePushServiceFunctions.m
 		src/ApplePushServiceClasses.m
 
 	DEPENDENCIES

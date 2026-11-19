@@ -16,6 +16,7 @@ add_framework(ContactsAutocompleteUI
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME ContactsAutocompleteUI_priv
 	PRIVATE
 
 	SOURCES

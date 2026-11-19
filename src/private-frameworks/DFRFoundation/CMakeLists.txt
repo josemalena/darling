@@ -16,6 +16,7 @@ add_framework(DFRFoundation
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME DFRFoundation_priv
 	PRIVATE
 
 	SOURCES

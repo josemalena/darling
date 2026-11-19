@@ -16,6 +16,7 @@ add_framework(SystemAdministration
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME SystemAdministration_priv
 	PRIVATE
 
 	SOURCES

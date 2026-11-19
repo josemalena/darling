@@ -16,6 +16,7 @@ add_framework(IntlPreferences
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME IntlPreferences_priv
 	PRIVATE
 
 	SOURCES

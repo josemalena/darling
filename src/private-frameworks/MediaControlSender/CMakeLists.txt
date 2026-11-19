@@ -16,6 +16,7 @@ add_framework(MediaControlSender
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME MediaControlSender_priv
 	PRIVATE
 
 	SOURCES

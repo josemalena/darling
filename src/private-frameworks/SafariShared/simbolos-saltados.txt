@@ -1,0 +1,4 @@
+BOMCopierCancelCopy
+BOMCopierCopyWithOptions
+BOMCopierFree
+BOMCopierNew

@@ -16,11 +16,10 @@ add_framework(AppSupport
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AppSupport_priv
 	PRIVATE
 
 	SOURCES
-		src/AppSupportConstants.m
-		src/AppSupportFunctions.m
 		src/AppSupportClasses.m
 
 	DEPENDENCIES

@@ -16,6 +16,7 @@ add_framework(MediaRemote
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME MediaRemote_priv
 	PRIVATE
 
 	SOURCES

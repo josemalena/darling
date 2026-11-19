@@ -1,0 +1,6 @@
+SetSymbolicHotKeyButtonValue
+SetSymbolicHotKeyEnabled
+SetSymbolicHotKeyValue
+SetSymbolicHotModifierValue
+copySymbolicHotKeyPreferences
+getHotKeyEntry

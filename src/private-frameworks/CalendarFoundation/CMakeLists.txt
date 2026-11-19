@@ -16,6 +16,7 @@ add_framework(CalendarFoundation
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME CalendarFoundation_priv
 	PRIVATE
 
 	SOURCES

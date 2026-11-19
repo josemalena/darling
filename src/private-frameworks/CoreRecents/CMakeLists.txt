@@ -16,6 +16,7 @@ add_framework(CoreRecents
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME CoreRecents_priv
 	PRIVATE
 
 	SOURCES

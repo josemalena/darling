@@ -1,0 +1,31 @@
+project(WebInspector)
+
+remove_sdk_framework(WebInspector PRIVATE)
+
+set(DYLIB_COMPAT_VERSION "1.0.0")
+set(DYLIB_CURRENT_VERSION "609.4.1")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(WebInspector PRIVATE
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/WebInspector"
+)
+
+
+add_framework(WebInspector
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME WebInspector_priv
+	PRIVATE
+
+	SOURCES
+		src/WebInspectorConstants.m
+		src/WebInspectorFunctions.m
+		src/WebInspectorClasses.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

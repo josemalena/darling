@@ -16,11 +16,10 @@ add_framework(AOSAccounts
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AOSAccounts_priv
 	PRIVATE
 
 	SOURCES
-		src/AOSAccountsConstants.m
-		src/AOSAccountsFunctions.m
 		src/AOSAccountsClasses.m
 
 	DEPENDENCIES

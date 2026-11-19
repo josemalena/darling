@@ -305,11 +305,6 @@ void* GetUserShortNameForUID(void) {
     return NULL;
 }
 
-void* OSLogForCategory(void) {
-    if (verbose) puts("STUB: OSLogForCategory called");
-    return NULL;
-}
-
 void* ReversePathComponentCountSort(void) {
     if (verbose) puts("STUB: ReversePathComponentCountSort called");
     return NULL;

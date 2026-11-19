@@ -1,0 +1,12 @@
+ApplyScopeDictionaryForID
+ApplyScopeListForID
+CopyCurrentScopePlist
+SecCopyHomeURL
+SecLogAPICreate
+api_trace
+kSecRandomDefault
+secLogDisable
+secLogEnable
+secLogEnabled
+secLogObjForCFScope
+secLogObjForScope

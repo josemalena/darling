@@ -16,11 +16,10 @@ add_framework(AppleIDSSOAuthentication
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AppleIDSSOAuthentication_priv
 	PRIVATE
 
 	SOURCES
-		src/AppleIDSSOAuthenticationConstants.m
-		src/AppleIDSSOAuthenticationFunctions.m
 		src/AppleIDSSOAuthenticationClasses.m
 
 	DEPENDENCIES

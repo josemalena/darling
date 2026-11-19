@@ -16,6 +16,7 @@ add_framework(SoftwareUpdate
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME SoftwareUpdate_priv
 	PRIVATE
 
 	SOURCES

@@ -16,11 +16,10 @@ add_framework(AOSKit
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AOSKit_priv
 	PRIVATE
 
 	SOURCES
-		src/AOSKitConstants.m
-		src/AOSKitFunctions.m
 		src/AOSKitClasses.m
 
 	DEPENDENCIES

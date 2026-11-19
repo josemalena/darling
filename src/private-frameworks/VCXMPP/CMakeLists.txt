@@ -1,0 +1,29 @@
+project(VCXMPP)
+
+remove_sdk_framework(VCXMPP PRIVATE)
+
+set(DYLIB_COMPAT_VERSION "1.0.0")
+set(DYLIB_CURRENT_VERSION "1.0.0")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(VCXMPP PRIVATE
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/VCXMPP"
+)
+
+
+add_framework(VCXMPP
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME VCXMPP_priv
+	PRIVATE
+
+	SOURCES
+		src/VCXMPPConstants.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

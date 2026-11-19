@@ -1,0 +1,4 @@
+_CreateAttributedStringWithFontSize
+_DrawBorder
+_DrawLogoPDFIntoContext
+_MaximumFontSizeForStringInRect

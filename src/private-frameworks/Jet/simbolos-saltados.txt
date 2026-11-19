@@ -1,0 +1,2 @@
+_ZTINSt3__117bad_function_callE
+_ZTSNSt3__117bad_function_callE

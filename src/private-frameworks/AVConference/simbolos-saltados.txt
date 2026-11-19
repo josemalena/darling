@@ -1,0 +1,8 @@
+_ZTISt11logic_error
+_ZTISt12length_error
+_ZTISt9bad_alloc
+_ZTISt9exception
+_ZTSSt11logic_error
+_ZTSSt12length_error
+_ZTSSt9bad_alloc
+_ZTSSt9exception

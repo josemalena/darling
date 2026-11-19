@@ -16,11 +16,10 @@ add_framework(AskPermission
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AskPermission_priv
 	PRIVATE
 
 	SOURCES
-		src/AskPermissionConstants.m
-		src/AskPermissionFunctions.m
 		src/AskPermissionClasses.m
 
 	DEPENDENCIES

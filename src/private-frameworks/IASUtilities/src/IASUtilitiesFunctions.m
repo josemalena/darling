@@ -170,18 +170,8 @@ void* instlogd_detach_from_file(void) {
     return NULL;
 }
 
-void* logdatasource_notify(void) {
-    if (verbose) puts("STUB: logdatasource_notify called");
-    return NULL;
-}
-
 void* process_line(void) {
     if (verbose) puts("STUB: process_line called");
-    return NULL;
-}
-
-void* regExCompare(void) {
-    if (verbose) puts("STUB: regExCompare called");
     return NULL;
 }
 

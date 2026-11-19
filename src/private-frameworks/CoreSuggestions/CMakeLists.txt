@@ -16,6 +16,7 @@ add_framework(CoreSuggestions
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME CoreSuggestions_priv
 	PRIVATE
 
 	SOURCES

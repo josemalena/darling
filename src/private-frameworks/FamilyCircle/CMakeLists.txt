@@ -16,6 +16,7 @@ add_framework(FamilyCircle
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME FamilyCircle_priv
 	PRIVATE
 
 	SOURCES

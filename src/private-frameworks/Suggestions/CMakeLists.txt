@@ -16,6 +16,7 @@ add_framework(Suggestions
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME Suggestions_priv
 	PRIVATE
 
 	SOURCES

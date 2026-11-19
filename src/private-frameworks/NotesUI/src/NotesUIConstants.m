@@ -1,0 +1,239 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por NotesUI. Valen NULL hasta que se implementen. */
+
+void* const ICAccessibilityAnnotationLabelKey = (void*)0;
+void* const ICAccessibilityAnnotationLocationKey = (void*)0;
+void* const ICAccessibilityAnnotationTextAttribute = (void*)0;
+void* const ICAccessibilityElementToFocusForLayoutChangeKey = (void*)0;
+void* const ICAccessibilityMenuItemMarkerCharAttribute = (void*)0;
+void* const ICAccessibilityRowHeaderAXAttribute = (void*)0;
+void* const ICAccessibilitySuppressOutputForTextContentChangedKey = (void*)0;
+void* const ICAttachmentBrickTextViewBottomLayoutConstraintPriority = (void*)0;
+void* const ICAttachmentInlineDrawingMergeableDataDidChangeNotification = (void*)0;
+void* const ICAudioPlaybackAsset = (void*)0;
+void* const ICAudioPlaybackPauseNotification = (void*)0;
+void* const ICAudioPlaybackPlayNotification = (void*)0;
+void* const ICAudioPlaybackStopNotification = (void*)0;
+void* const ICAudioPlaybackTimeChangedNotification = (void*)0;
+void* const ICChecklistAutoSortAlertShownDefaultsKey = (void*)0;
+void* const ICDrawingInputPointZero = (void*)0;
+void* const ICDrawingOutputPointZero = (void*)0;
+void* const ICDrawingPencilKitConvertedNotification = (void*)0;
+void* const ICDrawingPencilKitConvertedNotificationAutomaticKey = (void*)0;
+void* const ICDrawingPencilKitConvertedNotificationFinalAttachmentKey = (void*)0;
+void* const ICGalleryAttachmentImageLoadingGrayscaleValue = (void*)0;
+void* const ICGalleryAttachmentInterItemSpacing = (void*)0;
+void* const ICGalleryAttachmentMaxAspectRatio = (void*)0;
+void* const ICGalleryAttachmentMinAspectRatio = (void*)0;
+void* const ICGalleryAttachmentTitleBarHeight = (void*)0;
+void* const ICInlineDrawingPaperTextureCornerRadius = (void*)0;
+void* const ICInternalSettingsDrawingEraserDivisor = (void*)0;
+void* const ICInternalSettingsDrawingEraserForceTouchSmoothing = (void*)0;
+void* const ICInternalSettingsDrawingEraserMaxForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingEraserMaxForceTouchRadius = (void*)0;
+void* const ICInternalSettingsDrawingEraserMaxWidth = (void*)0;
+void* const ICInternalSettingsDrawingEraserMinForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingEraserMinForceTouchRadius = (void*)0;
+void* const ICInternalSettingsDrawingEraserMinWidth = (void*)0;
+void* const ICInternalSettingsDrawingEraserRulerSnappedRadius = (void*)0;
+void* const ICInternalSettingsDrawingEraserVelocitySmoothing = (void*)0;
+void* const ICInternalSettingsDrawingMarkerBlendOpacity = (void*)0;
+void* const ICInternalSettingsDrawingMarkerEndCapFade = (void*)0;
+void* const ICInternalSettingsDrawingMarkerEndCapTime = (void*)0;
+void* const ICInternalSettingsDrawingMarkerMaxForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingMarkerMaxForceTouchOpacity = (void*)0;
+void* const ICInternalSettingsDrawingMarkerMinForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingMarkerMinForceTouchOpacity = (void*)0;
+void* const ICInternalSettingsDrawingMarkerOpacity = (void*)0;
+void* const ICInternalSettingsDrawingMarkerSpacing = (void*)0;
+void* const ICInternalSettingsDrawingMarkerStartCapFade = (void*)0;
+void* const ICInternalSettingsDrawingMarkerStartCapTime = (void*)0;
+void* const ICInternalSettingsDrawingMarkerTarget = (void*)0;
+void* const ICInternalSettingsDrawingMarkerWidth = (void*)0;
+void* const ICInternalSettingsDrawingOutsideDrawMargin = (void*)0;
+void* const ICInternalSettingsDrawingPenMaxForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingPenMaxForceTouchRadius = (void*)0;
+void* const ICInternalSettingsDrawingPenMaxVelocity = (void*)0;
+void* const ICInternalSettingsDrawingPenMinForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingPenMinForceTouchRadius = (void*)0;
+void* const ICInternalSettingsDrawingPenMinVelocity = (void*)0;
+void* const ICInternalSettingsDrawingPenMinWidth = (void*)0;
+void* const ICInternalSettingsDrawingPenOpacity = (void*)0;
+void* const ICInternalSettingsDrawingPenPhoneWidth = (void*)0;
+void* const ICInternalSettingsDrawingPenWidth = (void*)0;
+void* const ICInternalSettingsDrawingPencilEndCapFade = (void*)0;
+void* const ICInternalSettingsDrawingPencilEndCapTime = (void*)0;
+void* const ICInternalSettingsDrawingPencilMaxForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingPencilMaxForceTouchOpacity = (void*)0;
+void* const ICInternalSettingsDrawingPencilMaxOpacity = (void*)0;
+void* const ICInternalSettingsDrawingPencilMaxVelocity = (void*)0;
+void* const ICInternalSettingsDrawingPencilMinForceTouch = (void*)0;
+void* const ICInternalSettingsDrawingPencilMinForceTouchOpacity = (void*)0;
+void* const ICInternalSettingsDrawingPencilMinOpacity = (void*)0;
+void* const ICInternalSettingsDrawingPencilMinVelocity = (void*)0;
+void* const ICInternalSettingsDrawingPencilPhoneWidth = (void*)0;
+void* const ICInternalSettingsDrawingPencilSpacing = (void*)0;
+void* const ICInternalSettingsDrawingPencilWidth = (void*)0;
+void* const ICInternalSettingsDrawingSmoothingPencilThreshold = (void*)0;
+void* const ICInternalSettingsDrawingSmoothingThreshold = (void*)0;
+void* const ICInternalSettingsDrawingTouchSensitivityFactor = (void*)0;
+void* const ICInternalSettingsInputMinimumPointDistanceSq = (void*)0;
+void* const ICInternalSettingsTailFixAngle = (void*)0;
+void* const ICInternalSettingsTailFixDistance = (void*)0;
+void* const ICInternalSettingsTailFixEnableEnd = (void*)0;
+void* const ICInternalSettingsTailFixEnableStart = (void*)0;
+void* const ICInternalSettingsTailFixLag = (void*)0;
+void* const ICInternalSettingsTailFixMinCurveLength = (void*)0;
+void* const ICInternalSettingsTailFixTime = (void*)0;
+void* const ICMAppearanceAlwaysShowLightContentDefaultsKey = (void*)0;
+void* const ICMAppearanceAlwaysShowLightContentDidChangeNotification = (void*)0;
+void* const ICMEffectiveAppearanceViewControllerKeyPath = (void*)0;
+void* const ICMEffectiveAppearanceWindowControllerKeyPath = (void*)0;
+void* const ICMEffectiveAppearanceWindowKeyPath = (void*)0;
+void* const ICMFontPanelDidChangeFontNotification = (void*)0;
+void* const ICMFontPanelWillChangeFontNotification = (void*)0;
+void* const ICMGlobalZoomDidChangeNotification = (void*)0;
+void* const ICMGlobalZoomDidNotifyNotification = (void*)0;
+void* const ICMZoomBaseFontPointSize = (void*)0;
+void* const ICMZoomGlobalDefaultIndex = (void*)0;
+void* const ICMZoomLocalDefaultIndex = (void*)0;
+void* const ICNoteAddOrRemovePasswordInfoNewNoteKey = (void*)0;
+void* const ICNoteAddOrRemovePasswordInfoOriginalNoteKey = (void*)0;
+void* const ICNoteAddPasswordFirstTimeMessageCompletedKey = (void*)0;
+void* const ICNoteDidAddOrRemovePasswordNotification = (void*)0;
+void* const ICNoteHTMLConverterBundleIdentifier = (void*)0;
+void* const ICNoteUpdateHighlightAfterMergeDidEndNotification = (void*)0;
+void* const ICNoteUpdateHighlightAfterMergeWillBeginNotification = (void*)0;
+void* const ICNoteWillAddOrRemovePasswordNotification = (void*)0;
+void* const ICNotesAccentColorDidChangeNotification = (void*)0;
+void* const ICNotesImporterBundleIdentifier = (void*)0;
+void* const ICNotesTextAttachmentUTI = (void*)0;
+void* const ICPasswordUtilitiesAuthenticationChangedNotification = (void*)0;
+void* const ICPasswordUtilitiesIsUpdatingPasswordForAllNotesKey = (void*)0;
+void* const ICPasswordUtilitiesRecentLockedNotesPasswordChangeCountKey = (void*)0;
+void* const ICPasswordUtilitiesRecentLockedNotesPasswordResetCountKey = (void*)0;
+void* const ICSearchResultsDidUpdateNotification = (void*)0;
+void* const ICTABLE_BUTTON_GIRTH = (void*)0;
+void* const ICTABLE_CELL_BOTTOM_PADDING = (void*)0;
+void* const ICTABLE_CELL_RANGE_BOUND_THRESHOLD = (void*)0;
+void* const ICTABLE_CELL_SIDE_PADDING = (void*)0;
+void* const ICTABLE_CELL_TOP_PADDING = (void*)0;
+void* const ICTABLE_COLUMN_CHUNK_SIZE = (void*)0;
+void* const ICTABLE_COLUMN_PEEK_DISTANCE = (void*)0;
+void* const ICTABLE_DRAG_AUTOSCROLL_THRESHOLD = (void*)0;
+void* const ICTABLE_DRAG_SHADOW_OFFSET = (void*)0;
+void* const ICTABLE_DRAG_SHADOW_RADIUS = (void*)0;
+void* const ICTABLE_KNOB_RADIUS = (void*)0;
+void* const ICTABLE_KNOB_TOUCH_RADIUS = (void*)0;
+void* const ICTABLE_MAX_COLUMN_WIDTH = (void*)0;
+void* const ICTABLE_MIN_ROW_HEIGHT = (void*)0;
+void* const ICTABLE_OVERLAY_SCROLLER_OUTSET = (void*)0;
+void* const ICTABLE_ROW_CHUNK_SIZE = (void*)0;
+void* const ICTABLE_TOPMOST_PADDING = (void*)0;
+void* const ICTABLE_UPDATE_WIDTH_DELAY = (void*)0;
+void* const ICTABLE_WIDTH_STOP = (void*)0;
+void* const ICTextControllerAdditionalOffsetForList = (void*)0;
+void* const ICTextControllerPaddingForBullet = (void*)0;
+void* const ICTextStyleAutoListInsertionEnabled = (void*)0;
+void* const ICTintColorOverrideBlueKey = (void*)0;
+void* const ICTintColorOverrideGreenKey = (void*)0;
+void* const ICTintColorOverrideRedKey = (void*)0;
+void* const MainWindowBottomMargin = (void*)0;
+void* const MainWindowTopMargin = (void*)0;
+void* const NSPasteboardTypeWebURLsWithTitles = (void*)0;
+void* const NotesCIDURLProtocolErrorDomain = (void*)0;
+void* const NotesWKWebViewUserScriptString = (void*)0;
+void* const SingleNoteWindowBottomMargin = (void*)0;
+void* const SingleNoteWindowTopMargin = (void*)0;
+void* const TTNSTextStorageWillProcessEditingNotification = (void*)0;
+void* const TTTextStorageDidProcessEndEditingNotification = (void*)0;
+void* const _ZTI20ICDrawingInputFilterI19ICDrawingInputPoint20ICDrawingOutputPointE = (void*)0;
+void* const _ZTI20ICDrawingInputFilterI19ICDrawingInputPointS0_E = (void*)0;
+void* const _ZTI20ICDrawingInputFilterI20ICDrawingOutputPointS0_E = (void*)0;
+void* const _ZTI22ICDrawingAzimuthFilter = (void*)0;
+void* const _ZTI22ICDrawingEndCapsFilter = (void*)0;
+void* const _ZTI22ICDrawingEndHookFilter = (void*)0;
+void* const _ZTI22ICDrawingInputProviderI19ICDrawingInputPointE = (void*)0;
+void* const _ZTI22ICDrawingInputProviderI20ICDrawingOutputPointE = (void*)0;
+void* const _ZTI22ICDrawingInputSmoother = (void*)0;
+void* const _ZTI24ICDrawingInputBaseFilterI19ICDrawingInputPoint20ICDrawingOutputPointE = (void*)0;
+void* const _ZTI24ICDrawingInputBaseFilterI19ICDrawingInputPointS0_E = (void*)0;
+void* const _ZTI24ICDrawingInputBaseFilterI20ICDrawingOutputPointS0_E = (void*)0;
+void* const _ZTI24ICDrawingStartHookFilter = (void*)0;
+void* const _ZTI28ICDrawingInputBufferedFilterI19ICDrawingInputPoint20ICDrawingOutputPointE = (void*)0;
+void* const _ZTI28ICDrawingInputBufferedFilterI19ICDrawingInputPointS0_E = (void*)0;
+void* const _ZTI28ICDrawingInputBufferedFilterI20ICDrawingOutputPointS0_E = (void*)0;
+void* const _ZTI28ICDrawingInputOneToOneFilterI19ICDrawingInputPointE = (void*)0;
+void* const _ZTI28ICDrawingInputToOutputFilter = (void*)0;
+void* const _ZTI29ICDrawingInputProviderInitial = (void*)0;
+void* const _ZTI29ICDrawingPixelSmoothingFilter = (void*)0;
+void* const _ZTI29ICDrawingPointReductionFilter = (void*)0;
+void* const _ZTI34ICDrawingVelocityCalculationFilter = (void*)0;
+void* const _ZTI42ICDrawingEstimatedAltitudeAndAzimuthFilter = (void*)0;
+void* const _ZTS20ICDrawingInputFilterI19ICDrawingInputPoint20ICDrawingOutputPointE = (void*)0;
+void* const _ZTS20ICDrawingInputFilterI19ICDrawingInputPointS0_E = (void*)0;
+void* const _ZTS20ICDrawingInputFilterI20ICDrawingOutputPointS0_E = (void*)0;
+void* const _ZTS22ICDrawingAzimuthFilter = (void*)0;
+void* const _ZTS22ICDrawingEndCapsFilter = (void*)0;
+void* const _ZTS22ICDrawingEndHookFilter = (void*)0;
+void* const _ZTS22ICDrawingInputProviderI19ICDrawingInputPointE = (void*)0;
+void* const _ZTS22ICDrawingInputProviderI20ICDrawingOutputPointE = (void*)0;
+void* const _ZTS22ICDrawingInputSmoother = (void*)0;
+void* const _ZTS24ICDrawingInputBaseFilterI19ICDrawingInputPoint20ICDrawingOutputPointE = (void*)0;
+void* const _ZTS24ICDrawingInputBaseFilterI19ICDrawingInputPointS0_E = (void*)0;
+void* const _ZTS24ICDrawingInputBaseFilterI20ICDrawingOutputPointS0_E = (void*)0;
+void* const _ZTS24ICDrawingStartHookFilter = (void*)0;
+void* const _ZTS28ICDrawingInputBufferedFilterI19ICDrawingInputPoint20ICDrawingOutputPointE = (void*)0;
+void* const _ZTS28ICDrawingInputBufferedFilterI19ICDrawingInputPointS0_E = (void*)0;
+void* const _ZTS28ICDrawingInputBufferedFilterI20ICDrawingOutputPointS0_E = (void*)0;
+void* const _ZTS28ICDrawingInputOneToOneFilterI19ICDrawingInputPointE = (void*)0;
+void* const _ZTS28ICDrawingInputToOutputFilter = (void*)0;
+void* const _ZTS29ICDrawingInputProviderInitial = (void*)0;
+void* const _ZTS29ICDrawingPixelSmoothingFilter = (void*)0;
+void* const _ZTS29ICDrawingPointReductionFilter = (void*)0;
+void* const _ZTS34ICDrawingVelocityCalculationFilter = (void*)0;
+void* const _ZTS42ICDrawingEstimatedAltitudeAndAzimuthFilter = (void*)0;
+void* const _ZTV22ICDrawingInputSmoother = (void*)0;
+void* const _ZTV29ICDrawingInputProviderInitial = (void*)0;
+void* const __ICAccessibilityStringForVariablesSentinel = (void*)0;
+void* const kICBodyStyleFontSizeThreshold = (void*)0;
+void* const kICCollapsibleConstraintPriority = (void*)0;
+void* const kICDefaultChecklistParagraphSpacing = (void*)0;
+void* const kICDefaultPaddingForList = (void*)0;
+void* const kICDefaultTodoButtonWidth = (void*)0;
+void* const kICHeadingStyleFontSizeThreshold = (void*)0;
+void* const kICMergeDelayTimeOut = (void*)0;
+void* const kICNotePathExtension = (void*)0;
+void* const kICPasswordNumberOfAttemptsForHint = (void*)0;
+void* const kICSaveDelay = (void*)0;
+void* const kICTTChangeInLengthNotificationKey = (void*)0;
+void* const kICTTEditedMaskNotificationKey = (void*)0;
+void* const kICTTEditedRangeNotificationKey = (void*)0;
+void* const kICTextDataFilename = (void*)0;
+void* const kICTextDataPathExtension = (void*)0;
+void* const kICTextViewDidMarkTextNotification = (void*)0;
+void* const kICTextViewDidUnmarkTextNotification = (void*)0;
+void* const kNoteWebViewMinimumHorizontalMargin = (void*)0;
+void* const kNoteWebViewMinimumVerticalMargin = (void*)0;
+void* const kNoteWebViewUpdateContentDelay = (void*)0;
+void* const sDefaultFontSize = (void*)0;

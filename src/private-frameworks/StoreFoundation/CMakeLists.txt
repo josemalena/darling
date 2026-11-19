@@ -16,6 +16,7 @@ add_framework(StoreFoundation
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME StoreFoundation_priv
 	PRIVATE
 
 	SOURCES

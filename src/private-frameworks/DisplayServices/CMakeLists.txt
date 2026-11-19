@@ -16,6 +16,7 @@ add_framework(DisplayServices
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME DisplayServices_priv
 	PRIVATE
 
 	SOURCES

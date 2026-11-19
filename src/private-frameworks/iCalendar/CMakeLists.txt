@@ -16,6 +16,7 @@ add_framework(iCalendar
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME iCalendar_priv
 	PRIVATE
 
 	SOURCES

@@ -16,6 +16,7 @@ add_framework(OnBoardingKit
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME OnBoardingKit_priv
 	PRIVATE
 
 	SOURCES

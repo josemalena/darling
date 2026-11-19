@@ -16,6 +16,7 @@ add_framework(SocialAppsCore
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME SocialAppsCore_priv
 	PRIVATE
 
 	SOURCES

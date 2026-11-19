@@ -16,6 +16,7 @@ add_framework(FamilyControls
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME FamilyControls_priv
 	PRIVATE
 
 	SOURCES

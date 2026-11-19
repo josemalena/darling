@@ -16,6 +16,7 @@ add_framework(MessagesKit
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME MessagesKit_priv
 	PRIVATE
 
 	SOURCES

@@ -16,6 +16,7 @@ add_framework(CommerceKit
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME CommerceKit_priv
 	PRIVATE
 
 	SOURCES

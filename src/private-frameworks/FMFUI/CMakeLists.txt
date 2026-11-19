@@ -1,0 +1,29 @@
+project(FMFUI)
+
+remove_sdk_framework(FMFUI PRIVATE)
+
+set(DYLIB_COMPAT_VERSION "1.0.0")
+set(DYLIB_CURRENT_VERSION "1.0.0")
+set(FRAMEWORK_VERSION "A")
+
+generate_sdk_framework(FMFUI PRIVATE
+	VERSION ${FRAMEWORK_VERSION}
+	HEADER "include/FMFUI"
+)
+
+
+add_framework(FMFUI
+	FAT
+	CURRENT_VERSION
+	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME FMFUI_priv
+	PRIVATE
+
+	SOURCES
+		src/FMFUIClasses.m
+
+	DEPENDENCIES
+		system
+		objc
+		Foundation
+)

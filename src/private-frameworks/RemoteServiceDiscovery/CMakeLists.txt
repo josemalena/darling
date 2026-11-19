@@ -16,6 +16,7 @@ add_framework(RemoteServiceDiscovery
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME RemoteServiceDiscovery_priv
 	PRIVATE
 
 	SOURCES

@@ -1,0 +1,239 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por CDDataAccessExpress. Valen NULL hasta que se implementen. */
+
+void* const ASClientAccountDumpStatusNotification = (void*)0;
+void* const ASPolicyErrorCodeKey = (void*)0;
+void* const ASPolicyErrorKey = (void*)0;
+void* const ASPolicyKey = (void*)0;
+void* const ASPolicyKeyChangedNotification = (void*)0;
+void* const BehaviorOptionsAppID = (void*)0;
+void* const BehaviorOptionsKey = (void*)0;
+void* const DAChangedAccountID = (void*)0;
+void* const DAChangedFolderIDs = (void*)0;
+void* const DADCalendarDirectorySearchRecordType_Groups = (void*)0;
+void* const DADCalendarDirectorySearchRecordType_Locations = (void*)0;
+void* const DADCalendarDirectorySearchRecordType_Resources = (void*)0;
+void* const DADCalendarDirectorySearchRecordType_Users = (void*)0;
+void* const DAErrorDomain = (void*)0;
+void* const DAUnderlyingStatusCodeKey = (void*)0;
+void* const DataAccessMonitoredFolderUpdated = (void*)0;
+void* const DataAccessMonitoringConnectionFailed = (void*)0;
+void* const _CPLog_to_os_log_type = (void*)0;
+void* const _DACPLoggingMaxAcceptedLevel = (void*)0;
+void* const kBehaviorOptionsChangedNotification = (void*)0;
+void* const kContactSearchBase = (void*)0;
+void* const kContactSearchIncludePhotos = (void*)0;
+void* const kContactSearchScope = (void*)0;
+void* const kDACPLoggingCustomConsoleLevelDefaultsDomainKey = (void*)0;
+void* const kDACPLoggingCustomConsoleLevelDefaultsKeyKey = (void*)0;
+void* const kDACPLoggingCustomConsoleUsesRealLevelsKey = (void*)0;
+void* const kDACPLoggingCustomCreateConsoleLogFormatBlock = (void*)0;
+void* const kDACPLoggingCustomCreateFileLogFormatBlock = (void*)0;
+void* const kDACPLoggingCustomCreateLogFormatBlock = (void*)0;
+void* const kDACPLoggingCustomDidCreateNewFileBlock = (void*)0;
+void* const kDACPLoggingCustomLogDirectoryKey = (void*)0;
+void* const kDACPLoggingCustomLogFileLevelDefaultsDomainKey = (void*)0;
+void* const kDACPLoggingCustomLogFileLevelDefaultsKeyKey = (void*)0;
+void* const kDACPLoggingCustomLogNameKey = (void*)0;
+void* const kDACPLoggingCustomMaxConsoleLevelKey = (void*)0;
+void* const kDACPLoggingCustomMaxLogFileCountKey = (void*)0;
+void* const kDACPLoggingCustomMaxLogFileLevelKey = (void*)0;
+void* const kDACPLoggingCustomMaxLogFileSizeKey = (void*)0;
+void* const kDACPLoggingCustomWantsCompressedFilesKey = (void*)0;
+void* const kDACPLoggingCustomWillLogToConsoleBlock = (void*)0;
+void* const kDACPLoggingCustomWillLogToLogFileBlock = (void*)0;
+void* const kDACPLoggingEnableNewlinesKey = (void*)0;
+void* const kDADPortName = (void*)0;
+void* const kDAEAccountIDKey = (void*)0;
+void* const kDAEAccountOwnerAddressesKey = (void*)0;
+void* const kDAEAccountServerHostKey = (void*)0;
+void* const kDAEAccountServerPortKey = (void*)0;
+void* const kDAEActiveSyncDeviceIdentifierKey = (void*)0;
+void* const kDAEAddressesKey = (void*)0;
+void* const kDAEAgentMonitoringNeedsReply = (void*)0;
+void* const kDAEAgentMonitoringToken = (void*)0;
+void* const kDAEAsyncProcessMeetingRequests = (void*)0;
+void* const kDAEAttachmentDownloadFinished = (void*)0;
+void* const kDAEAttachmentDownloadIdKey = (void*)0;
+void* const kDAEAttachmentDownloadProgress = (void*)0;
+void* const kDAEAttachmentIdsKey = (void*)0;
+void* const kDAEAttachmentUUIDKey = (void*)0;
+void* const kDAEBeginDownloadingAttachment = (void*)0;
+void* const kDAEBeginMonitoringFolders = (void*)0;
+void* const kDAECalendarAvailabilityRequestFinished = (void*)0;
+void* const kDAECalendarAvailabilityRequestIDKey = (void*)0;
+void* const kDAECalendarAvailabilityRequestReturnedResults = (void*)0;
+void* const kDAECalendarAvailabilityResultsKey = (void*)0;
+void* const kDAECalendarDirectorySearchExceededResultLimitKey = (void*)0;
+void* const kDAECalendarDirectorySearchFinished = (void*)0;
+void* const kDAECalendarDirectorySearchIDKey = (void*)0;
+void* const kDAECalendarDirectorySearchRecordTypesKey = (void*)0;
+void* const kDAECalendarDirectorySearchResultLimitKey = (void*)0;
+void* const kDAECalendarDirectorySearchResultsKey = (void*)0;
+void* const kDAECalendarDirectorySearchReturnedResults = (void*)0;
+void* const kDAECalendarDirectorySearchTermsKey = (void*)0;
+void* const kDAECalendarShareResponseFinished = (void*)0;
+void* const kDAECancelCalendarAvailabilityRequest = (void*)0;
+void* const kDAECancelCalendarDirectorySearch = (void*)0;
+void* const kDAECancelDownloadingAttachment = (void*)0;
+void* const kDAECancelServerContactsSearch = (void*)0;
+void* const kDAEDataclassesBitmaskKey = (void*)0;
+void* const kDAEDownloadedBytesKey = (void*)0;
+void* const kDAEEndDateKey = (void*)0;
+void* const kDAEErrorDataKey = (void*)0;
+void* const kDAEFillOutEASTimeZoneInfo = (void*)0;
+void* const kDAEFolderChangeDataKey = (void*)0;
+void* const kDAEFolderChangeFinished = (void*)0;
+void* const kDAEFolderIDKey = (void*)0;
+void* const kDAEFolderIDsKey = (void*)0;
+void* const kDAEFolderNameKey = (void*)0;
+void* const kDAEFolderSyncItemsCountKey = (void*)0;
+void* const kDAEFoldersUpdated = (void*)0;
+void* const kDAEGetActiveSyncDeviceIdentifier = (void*)0;
+void* const kDAEGetCurrentPolicyKey = (void*)0;
+void* const kDAEGetStatusReports = (void*)0;
+void* const kDAEGetStatusReportsFromClient = (void*)0;
+void* const kDAEHandleURL = (void*)0;
+void* const kDAEIgnoredEventIDKey = (void*)0;
+void* const kDAEIsOofSettingsSupported = (void*)0;
+void* const kDAEIsOofSupportedKey = (void*)0;
+void* const kDAEIsUserRequestedKey = (void*)0;
+void* const kDAELogDataAccessStatus = (void*)0;
+void* const kDAEMeetingRequestDatasKey = (void*)0;
+void* const kDAEMeetingRequestIdsToClearKey = (void*)0;
+void* const kDAEMeetingRequestIdsToSoftClearKey = (void*)0;
+void* const kDAEMessageNameKey = (void*)0;
+void* const kDAEMonitoredFolderIdsAddedKey = (void*)0;
+void* const kDAEMonitoredFolderIdsDeletedKey = (void*)0;
+void* const kDAEMonitoredFolderIdsTagKey = (void*)0;
+void* const kDAEOofIsUpdateKey = (void*)0;
+void* const kDAEOofRequestIDKey = (void*)0;
+void* const kDAEOofSettings = (void*)0;
+void* const kDAEOofSettingsFinished = (void*)0;
+void* const kDAEOofSettingsRequestKey = (void*)0;
+void* const kDAEOofSettingsResultKey = (void*)0;
+void* const kDAEOpenServerContactsSearch = (void*)0;
+void* const kDAEPerformCalendarDirectorySearch = (void*)0;
+void* const kDAEPersistentMonitoringKey = (void*)0;
+void* const kDAEPolicyErrorCodeKey = (void*)0;
+void* const kDAEPolicyKeyChanged = (void*)0;
+void* const kDAEPolicyKeyKey = (void*)0;
+void* const kDAEProcessFolderChange = (void*)0;
+void* const kDAEProcessMeetingRequests = (void*)0;
+void* const kDAERegisterForInterrogation = (void*)0;
+void* const kDAERemoveStoresForAccountWithID = (void*)0;
+void* const kDAEReportFolderItemsSyncResult = (void*)0;
+void* const kDAEReportSharedCalendarAsJunk = (void*)0;
+void* const kDAERequestAccountExternalIdentification = (void*)0;
+void* const kDAERequestAllFolderContentsUpdate = (void*)0;
+void* const kDAERequestCalendarAvailability = (void*)0;
+void* const kDAERequestFolderContentsUpdate = (void*)0;
+void* const kDAERequestFolderListUpdate = (void*)0;
+void* const kDAERequestPolicyUpdate = (void*)0;
+void* const kDAERequireChangedFoldersKey = (void*)0;
+void* const kDAEResetCertWarnings = (void*)0;
+void* const kDAEResetThrottleTimers = (void*)0;
+void* const kDAERespondToSharedCalendar = (void*)0;
+void* const kDAEResumeMonitoringFolders = (void*)0;
+void* const kDAESearchIDKey = (void*)0;
+void* const kDAESearchQueryKey = (void*)0;
+void* const kDAESearchResultsKey = (void*)0;
+void* const kDAEServerContactsSearchQueryFinished = (void*)0;
+void* const kDAESetFolderIdsThatExternalClientsCareAbout = (void*)0;
+void* const kDAESharedCalendarActionIdKey = (void*)0;
+void* const kDAESharedCalendarReponseTypeKey = (void*)0;
+void* const kDAESharedCalendarResponseCalendarIDKey = (void*)0;
+void* const kDAEStartDateKey = (void*)0;
+void* const kDAEStartMonitoringAgents = (void*)0;
+void* const kDAEStatusKey = (void*)0;
+void* const kDAEStatusReportsKey = (void*)0;
+void* const kDAEStopMonitoringAgents = (void*)0;
+void* const kDAEStopMonitoringFolders = (void*)0;
+void* const kDAESuspendMonitoringFolders = (void*)0;
+void* const kDAESyncKeyMapKey = (void*)0;
+void* const kDAETaskIDKey = (void*)0;
+void* const kDAETotalBytesKey = (void*)0;
+void* const kDAEURLStringKey = (void*)0;
+void* const kDASettingsAudienceKey = (void*)0;
+void* const kDASettingsBodyTypeHtml = (void*)0;
+void* const kDASettingsBodyTypeKey = (void*)0;
+void* const kDASettingsBodyTypeText = (void*)0;
+void* const kDASettingsEnabledKey = (void*)0;
+void* const kDASettingsEndTimeKey = (void*)0;
+void* const kDASettingsOofExternalMessageKey = (void*)0;
+void* const kDASettingsOofExternalStateKey = (void*)0;
+void* const kDASettingsOofInternalMessageKey = (void*)0;
+void* const kDASettingsOofKey = (void*)0;
+void* const kDASettingsOofMessagesKey = (void*)0;
+void* const kDASettingsOofStateKey = (void*)0;
+void* const kDASettingsReplyMessageKey = (void*)0;
+void* const kDASettingsStartTimeKey = (void*)0;
+void* const kDAStatusReportAccountType = (void*)0;
+void* const kDAStatusReportAverageHBI = (void*)0;
+void* const kDAStatusReportDisplayName = (void*)0;
+void* const kDAStatusReportDownloadedElements = (void*)0;
+void* const kDAStatusReportFailedNetworkRequests = (void*)0;
+void* const kDAStatusReportFailedProtocolRequests = (void*)0;
+void* const kDAStatusReportFalseMoreAvailableCount = (void*)0;
+void* const kDAStatusReportIsDelegate = (void*)0;
+void* const kDAStatusReportLastFailureDate = (void*)0;
+void* const kDAStatusReportLastSuccessDate = (void*)0;
+void* const kDAStatusReportPersistentUUID = (void*)0;
+void* const kDAStatusReportPingGoingOutNotification = (void*)0;
+void* const kDAStatusReportPingNewDataWaitingToBeSyncedNotification = (void*)0;
+void* const kDAStatusReportPingReceivedNetworkTrafficNotification = (void*)0;
+void* const kDAStatusReportProtocolVersion = (void*)0;
+void* const kDAStatusReportSuccessfulRequests = (void*)0;
+void* const kDAStatusReportSyncingAllowed = (void*)0;
+void* const kDAStatusReportTimeInNetworking = (void*)0;
+void* const kDAStatusReportTimeSpan = (void*)0;
+void* const kDAStatusReportUploadedElements = (void*)0;
+void* const kMessageSearchAllOrNone = (void*)0;
+void* const kMessageSearchBodyType = (void*)0;
+void* const kMessageSearchCollectionID = (void*)0;
+void* const kMessageSearchDeepTraversal = (void*)0;
+void* const kMessageSearchMIMESupport = (void*)0;
+void* const kMessageSearchPredicateKeyAttachment = (void*)0;
+void* const kMessageSearchPredicateKeyBCC = (void*)0;
+void* const kMessageSearchPredicateKeyCC = (void*)0;
+void* const kMessageSearchPredicateKeyCategory = (void*)0;
+void* const kMessageSearchPredicateKeyDateReceived = (void*)0;
+void* const kMessageSearchPredicateKeyDateSent = (void*)0;
+void* const kMessageSearchPredicateKeyFreeText = (void*)0;
+void* const kMessageSearchPredicateKeyFrom = (void*)0;
+void* const kMessageSearchPredicateKeyHasAttachment = (void*)0;
+void* const kMessageSearchPredicateKeyIsRead = (void*)0;
+void* const kMessageSearchPredicateKeyParticipants = (void*)0;
+void* const kMessageSearchPredicateKeyRecipients = (void*)0;
+void* const kMessageSearchPredicateKeySubject = (void*)0;
+void* const kMessageSearchPredicateKeyTo = (void*)0;
+void* const kMessageSearchPriorToDate = (void*)0;
+void* const kMessageSearchRebuildResults = (void*)0;
+void* const kMessageSearchTruncationSize = (void*)0;
+void* const kSearchRangeLengthKey = (void*)0;
+void* const kSearchRangeLocKey = (void*)0;
+void* const kSearchResultsDataKey = (void*)0;
+void* const kSearchStringKey = (void*)0;
+void* const kSearchTimeLimitKey = (void*)0;
+void* const kSubCalRefreshTaskErrorDomain = (void*)0;
+void* const kSubCalURLRequestErrorDomain = (void*)0;

@@ -1,0 +1,9 @@
+doBooleanXPCFunction
+doBooleanXPCFunctionSilent
+doObjectXPCFunction
+isAppleInternalMachine
+isConnectionEntitled
+isInstallerOrRecoveryEnvironment
+isKextSecurityDisabledMachine
+isSIPDisabledMachine
+isSKELDisabledMachine

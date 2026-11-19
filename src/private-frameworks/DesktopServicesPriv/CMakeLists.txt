@@ -16,6 +16,7 @@ add_framework(DesktopServicesPriv
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME DesktopServicesPriv_priv
 	PRIVATE
 
 	SOURCES

@@ -1,0 +1,232 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por CloudFamilyRestrictions. Valen NULL hasta que se implementen. */
+
+void* const CFRAllowedContactEmail = (void*)0;
+void* const CFRAllowedContacts = (void*)0;
+void* const CFRAppAccessEnabledKey = (void*)0;
+void* const CFRAppBlackListKey = (void*)0;
+void* const CFRAppLimitsDomain = (void*)0;
+void* const CFRAppLimitsOldDomain = (void*)0;
+void* const CFRAppStoreDomain = (void*)0;
+void* const CFRAppStoreRestrictPurchaseKey = (void*)0;
+void* const CFRAppStoreRestrictPurchaseLimitKey = (void*)0;
+void* const CFRAppWhiteListKey = (void*)0;
+void* const CFRBurnSupportKey = (void*)0;
+void* const CFRCameraUsageAllowedKey = (void*)0;
+void* const CFRCameraUsageDomain = (void*)0;
+void* const CFRChangePasswordKey = (void*)0;
+void* const CFRClassicDomain = (void*)0;
+void* const CFRCloudFamilyRestrictionsVersionNumber = (void*)0;
+void* const CFRCloudFamilyRestrictionsVersionString = (void*)0;
+void* const CFRDashboardDomain = (void*)0;
+void* const CFRDictationAllowedKey = (void*)0;
+void* const CFRDictationDomain = (void*)0;
+void* const CFRDictationProfanityAllowedKey = (void*)0;
+void* const CFRDictionaryDomain = (void*)0;
+void* const CFRDiscRecordingDomain = (void*)0;
+void* const CFRDiskImagesFrameworkDomain = (void*)0;
+void* const CFRDockAutoHideImmutableKey = (void*)0;
+void* const CFRDockContentsImmutableKey = (void*)0;
+void* const CFRDockDomain = (void*)0;
+void* const CFRDockFileDataKey = (void*)0;
+void* const CFRDockFileLabelKey = (void*)0;
+void* const CFRDockFileTileType = (void*)0;
+void* const CFRDockMagSizeImmutableKey = (void*)0;
+void* const CFRDockMagnifyImmutableKey = (void*)0;
+void* const CFRDockPositionImmutableKey = (void*)0;
+void* const CFRDockSizeImmutableKey = (void*)0;
+void* const CFRDockStaticOnlyKey = (void*)0;
+void* const CFRDockStaticOthersKey = (void*)0;
+void* const CFRDockTileDataKey = (void*)0;
+void* const CFRDockTileSizeKey = (void*)0;
+void* const CFRDockTileTypeKey = (void*)0;
+void* const CFREnabled = (void*)0;
+void* const CFRErrorDomain = (void*)0;
+void* const CFRFaceTimeDomain = (void*)0;
+void* const CFRFinderAccessListKey = (void*)0;
+void* const CFRFinderAllowUnbundledAppsKey = (void*)0;
+void* const CFRFinderApprovedAppLaunchesOthersKey = (void*)0;
+void* const CFRFinderDomain = (void*)0;
+void* const CFRFinderInterfaceLevelKey = (void*)0;
+void* const CFRFinderItemsListKey = (void*)0;
+void* const CFRFinderMyApplicationPath = (void*)0;
+void* const CFRFinderMyStuffPath = (void*)0;
+void* const CFRFinderProhibitBurn = (void*)0;
+void* const CFRFinderSimpleInterfaceLevel = (void*)0;
+void* const CFRFinderUIServerAlert = (void*)0;
+void* const CFRFinderUIServerBlankCDKey = (void*)0;
+void* const CFRFinderUIServerBlankDVDKey = (void*)0;
+void* const CFRFinderUIServerDomain = (void*)0;
+void* const CFRFinderUIServerEject = (void*)0;
+void* const CFRGameCenterAllowFriendsKey = (void*)0;
+void* const CFRGameCenterDomain = (void*)0;
+void* const CFRGameCenterMultiplayerKey = (void*)0;
+void* const CFRMailDomain = (void*)0;
+void* const CFRMailParentalControlEnabled = (void*)0;
+void* const CFRMessagesAIMDomain = (void*)0;
+void* const CFRMessagesDomain = (void*)0;
+void* const CFRMessagesJabberDomain = (void*)0;
+void* const CFRMyAccountPrefDomain = (void*)0;
+void* const CFRParentEmails = (void*)0;
+void* const CFRParentalControlsCacheDomain = (void*)0;
+void* const CFRParentalControlsCachedWhiteListDataKey = (void*)0;
+void* const CFRParentalRestrictionsUpdatedNotification = (void*)0;
+void* const CFRPathBlackListKey = (void*)0;
+void* const CFRPathWhiteListKey = (void*)0;
+void* const CFRPrintAdminAuthKey = (void*)0;
+void* const CFRPrintingDomain = (void*)0;
+void* const CFRRatingAppsCountryCode = (void*)0;
+void* const CFRRatingDefaultCountryCode = (void*)0;
+void* const CFRRatingProviderAppsKey = (void*)0;
+void* const CFRRatingProviderMoviesKey = (void*)0;
+void* const CFRRatingProviderRankKey = (void*)0;
+void* const CFRRatingProviderRatingKey = (void*)0;
+void* const CFRRatingProviderTVShowsKey = (void*)0;
+void* const CFRRatingRangeMaximum = (void*)0;
+void* const CFRRatingRangeMinimum = (void*)0;
+void* const CFRRedirectUserFoldersKey = (void*)0;
+void* const CFRRequireAdminToPrintKey = (void*)0;
+void* const CFRRestrictionManagementServiceName = (void*)0;
+void* const CFRScreenCaptureDomain = (void*)0;
+void* const CFRScreenCaptureLocationKey = (void*)0;
+void* const CFRServiceName = (void*)0;
+void* const CFRSettingAllowAccessToiTunesU = (void*)0;
+void* const CFRSettingAllowAdTracking = (void*)0;
+void* const CFRSettingAllowCDDVDBurning = (void*)0;
+void* const CFRSettingAllowCellularDataUse = (void*)0;
+void* const CFRSettingAllowChangingAccessibilitySettings = (void*)0;
+void* const CFRSettingAllowChangingBackgroundAppRefresh = (void*)0;
+void* const CFRSettingAllowChangingDiagnosticsAndUsage = (void*)0;
+void* const CFRSettingAllowChangingFindMyFriends = (void*)0;
+void* const CFRSettingAllowChangingFindMyiPhone = (void*)0;
+void* const CFRSettingAllowChangingMCCAccounts = (void*)0;
+void* const CFRSettingAllowChangingPassword = (void*)0;
+void* const CFRSettingAllowChangingVolumeLimit = (void*)0;
+void* const CFRSettingAllowDeletingApps = (void*)0;
+void* const CFRSettingAllowInAppPurchases = (void*)0;
+void* const CFRSettingAllowInstallingApps = (void*)0;
+void* const CFRSettingAllowPersonalHotspot = (void*)0;
+void* const CFRSettingAllowPrinterAdministration = (void*)0;
+void* const CFRSettingAllowSharingBluetooth = (void*)0;
+void* const CFRSettingAllowSharingCalendars = (void*)0;
+void* const CFRSettingAllowSharingCamera = (void*)0;
+void* const CFRSettingAllowSharingContacts = (void*)0;
+void* const CFRSettingAllowSharingFacebook = (void*)0;
+void* const CFRSettingAllowSharingLinkedIn = (void*)0;
+void* const CFRSettingAllowSharingLocationServices = (void*)0;
+void* const CFRSettingAllowSharingMicrophone = (void*)0;
+void* const CFRSettingAllowSharingMotionActivity = (void*)0;
+void* const CFRSettingAllowSharingPhotos = (void*)0;
+void* const CFRSettingAllowSharingReminders = (void*)0;
+void* const CFRSettingAllowSharingSinaWeibo = (void*)0;
+void* const CFRSettingAllowSharingTencentWeibo = (void*)0;
+void* const CFRSettingAllowSharingTwitter = (void*)0;
+void* const CFRSettingAllowSiriWebContent = (void*)0;
+void* const CFRSettingAllowUsageOfAirDrop = (void*)0;
+void* const CFRSettingAllowUsageOfAppStore = (void*)0;
+void* const CFRSettingAllowUsageOfCamera = (void*)0;
+void* const CFRSettingAllowUsageOfDictation = (void*)0;
+void* const CFRSettingAllowUsageOfFaceTime = (void*)0;
+void* const CFRSettingAllowUsageOfGameCenter = (void*)0;
+void* const CFRSettingAllowUsageOfMail = (void*)0;
+void* const CFRSettingAllowUsageOfPhone = (void*)0;
+void* const CFRSettingAllowUsageOfSafari = (void*)0;
+void* const CFRSettingAllowUsageOfSiri = (void*)0;
+void* const CFRSettingAllowUsageOfiBooksStore = (void*)0;
+void* const CFRSettingAllowUsageOfiMessage = (void*)0;
+void* const CFRSettingAllowUsageOfiTunesPodcasts = (void*)0;
+void* const CFRSettingAllowUsageOfiTunesRadio = (void*)0;
+void* const CFRSettingAllowUsageOfiTunesSharedMusic = (void*)0;
+void* const CFRSettingAllowUsageOfiTunesStore = (void*)0;
+void* const CFRSettingAllowVehicleUI = (void*)0;
+void* const CFRSettingAppsContent = (void*)0;
+void* const CFRSettingBooksContent = (void*)0;
+void* const CFRSettingDictionaryContent = (void*)0;
+void* const CFRSettingEnabledKey = (void*)0;
+void* const CFRSettingGameCenterAllowAddingFriends = (void*)0;
+void* const CFRSettingGameCenterAllowMultiplayerGames = (void*)0;
+void* const CFRSettingLimitApplications = (void*)0;
+void* const CFRSettingLimitFaceTimeToAllowedContacts = (void*)0;
+void* const CFRSettingLimitMailToAllowedContacts = (void*)0;
+void* const CFRSettingLimitMessagesToAllowedContacts = (void*)0;
+void* const CFRSettingLimitWidgets = (void*)0;
+void* const CFRSettingMoviesContent = (void*)0;
+void* const CFRSettingMusicContent = (void*)0;
+void* const CFRSettingMusicPodcastsAndiTunesUContent = (void*)0;
+void* const CFRSettingPreventDockModification = (void*)0;
+void* const CFRSettingRequirePasswordForPurchases = (void*)0;
+void* const CFRSettingSiriExplicitContent = (void*)0;
+void* const CFRSettingTVShowsContent = (void*)0;
+void* const CFRSettingUseParentalControls = (void*)0;
+void* const CFRSettingUseSimpleFinder = (void*)0;
+void* const CFRSettingUseTimeLimits = (void*)0;
+void* const CFRSettingWebContent = (void*)0;
+void* const CFRSiriAllowedKey = (void*)0;
+void* const CFRSiriDomain = (void*)0;
+void* const CFRSystemPrefsDomain = (void*)0;
+void* const CFRSystemPrefsRestrictedDomain = (void*)0;
+void* const CFRSystemPrefsRestrictedKey = (void*)0;
+void* const CFRSystemPrefsTCCDomain = (void*)0;
+void* const CFRTimeLimitsDomain = (void*)0;
+void* const CFRTimeLimitsDomainV2 = (void*)0;
+void* const CFRTimeLimitsEndKey = (void*)0;
+void* const CFRTimeLimitsLegacyKey = (void*)0;
+void* const CFRTimeLimitsRangeTypeKey = (void*)0;
+void* const CFRTimeLimitsSecondsPerDayKey = (void*)0;
+void* const CFRTimeLimitsStartKey = (void*)0;
+void* const CFRTimeLimitsWeekDayAllowanceKey = (void*)0;
+void* const CFRTimeLimitsWeekDayCurfewKey = (void*)0;
+void* const CFRTimeLimitsWeekEndAllowanceKey = (void*)0;
+void* const CFRTimeLimitsWeekEndCurfewKey = (void*)0;
+void* const CFRUIServerMountControlsKey = (void*)0;
+void* const CFRWebContentFilterBlackListKey = (void*)0;
+void* const CFRWebContentFilterDomain = (void*)0;
+void* const CFRWebContentFilterItemListKey = (void*)0;
+void* const CFRWebContentFilterRestrictWebKey = (void*)0;
+void* const CFRWebContentFilterWhiteListKey = (void*)0;
+void* const CFRWebContentSiteAddressKey = (void*)0;
+void* const CFRWebContentSiteBookmarkPathKey = (void*)0;
+void* const CFRWebContentSitePageTitleKey = (void*)0;
+void* const CFRWebContentSiteWhiteListKey = (void*)0;
+void* const CFRWebUseContentFilterKey = (void*)0;
+void* const CFRWebWhiteListEnabledKey = (void*)0;
+void* const CFRWhitelist = (void*)0;
+void* const CFRWidgetWhiteListEnabledKey = (void*)0;
+void* const CFRWidgetWhiteListKey = (void*)0;
+void* const CFRiBooksDisableBookStoreKey = (void*)0;
+void* const CFRiBooksDomain = (void*)0;
+void* const CFRiBooksRestrictExplicitBooksKey = (void*)0;
+void* const CFRiTunesAllowiTunesUAccessKey = (void*)0;
+void* const CFRiTunesDisableMusicStoreKey = (void*)0;
+void* const CFRiTunesDisablePodcastsKey = (void*)0;
+void* const CFRiTunesDisableRadioKey = (void*)0;
+void* const CFRiTunesDisableSharedMusicKey = (void*)0;
+void* const CFRiTunesDomain = (void*)0;
+void* const CFRiTunesGamesLimitKey = (void*)0;
+void* const CFRiTunesMoviesLimitKey = (void*)0;
+void* const CFRiTunesRestrictExplicitBooksKey = (void*)0;
+void* const CFRiTunesRestrictExplicitKey = (void*)0;
+void* const CFRiTunesRestrictGamesKey = (void*)0;
+void* const CFRiTunesRestrictMoviesKey = (void*)0;
+void* const CFRiTunesRestrictTVShowsKey = (void*)0;
+void* const CFRiTunesTVShowsLimitKey = (void*)0;

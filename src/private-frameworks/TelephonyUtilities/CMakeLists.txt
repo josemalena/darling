@@ -16,6 +16,7 @@ add_framework(TelephonyUtilities
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME TelephonyUtilities_priv
 	PRIVATE
 
 	SOURCES

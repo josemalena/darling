@@ -1,0 +1,4 @@
+AOSShimAccountCopyProperty
+AOSShimCopyLoggedInAccount
+AOSShimServiceIsEnabled
+AOSShimServiceSetEnabled

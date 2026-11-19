@@ -16,6 +16,7 @@ add_framework(CloudServices
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME CloudServices_priv
 	PRIVATE
 
 	SOURCES

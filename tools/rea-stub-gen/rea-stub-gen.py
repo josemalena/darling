@@ -67,7 +67,19 @@ IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 VERSION_RE = re.compile(r"Versions/([^/]+)/")
 CURRENT_RE = re.compile(r"current version ([0-9][0-9.]*)")
 
-RESERVED = {"_assert_rtn", "__assert_rtn"}
+RESERVED = {
+    "_assert_rtn", "__assert_rtn",
+    "memcmp", "memcpy", "memmove", "memset", "bcmp", "bcopy", "bzero",
+    "strlen", "strcmp", "strncmp", "strcpy", "strncpy", "strcat", "strncat",
+    "strchr", "strrchr", "strstr", "strdup", "strndup", "strtol", "strtoul",
+    "printf", "fprintf", "sprintf", "snprintf", "malloc", "calloc", "realloc",
+    "free", "abort", "exit", "atexit", "qsort", "bsearch", "getenv", "setenv",
+    "unsetenv", "time", "ctime", "gmtime", "localtime", "mktime", "strftime",
+    "tzset", "tzname", "rand", "srand", "kill", "raise", "sleep", "usleep",
+    "kSecRandomDefault",
+}
+
+RESERVED_PREFIXES = ("oid", "DER")
 COMPAT_RE = re.compile(r"compatibility version ([0-9][0-9.]*)")
 
 
@@ -124,16 +136,27 @@ def macho_id(path):
 def provided_symbols(root):
     """Simbolos que Darling ya trae: no se vuelven a definir."""
     found = set()
-    dirs = [os.path.join(root, "usr/lib"), os.path.join(root, "usr/lib/system")]
-    for d in dirs:
+    binaries = []
+    for d in [os.path.join(root, "usr/lib"), os.path.join(root, "usr/lib/system")]:
         if not os.path.isdir(d):
             continue
         for f in os.listdir(d):
-            if not f.endswith(".dylib"):
-                continue
             p = os.path.join(d, f)
-            if os.path.islink(p) or not os.path.isfile(p):
-                continue
+            if f.endswith(".dylib") and not os.path.islink(p) and os.path.isfile(p):
+                binaries.append(p)
+    for sub in ("Frameworks", "PrivateFrameworks"):
+        base = os.path.join(root, "System/Library", sub)
+        if not os.path.isdir(base):
+            continue
+        for name in os.listdir(base):
+            for rel in ("Versions/A/%s" % name[:-10] if name.endswith(".framework") else "",
+                        name[:-10] if name.endswith(".framework") else ""):
+                p = os.path.join(base, name, rel) if rel else ""
+                if p and os.path.isfile(p) and not os.path.islink(p):
+                    binaries.append(p)
+                    break
+    for p in binaries:
+        if True:
             try:
                 out = run(["llvm-nm-18", "-Ug", "--arch=x86_64", p])
             except subprocess.CalledProcessError:
@@ -166,7 +189,8 @@ def classify(symbols, provided=None):
                     skipped.append(bare)
             continue
 
-        if bare.startswith(("_objc_", "_mh_")) or bare in RESERVED:
+        if (bare.startswith(("_objc_", "_mh_")) or bare in RESERVED
+                or bare.startswith(RESERVED_PREFIXES)):
             skipped.append(bare)
             continue
 
@@ -291,6 +315,8 @@ def cmakelists(name, version, compat, current, sources, private, iossupport=Fals
     lines.append("\tVERSION ${FRAMEWORK_VERSION}")
     if iossupport:
         lines.append("\tTARGET_NAME %s_ios" % name)
+    elif private:
+        lines.append("\tTARGET_NAME %s_priv" % name)
     if private:
         lines.append("\tPRIVATE")
     if iossupport:
@@ -431,6 +457,13 @@ def generate(macho, name, out_root, arch, private, force, dry_run, provided=None
             "data": len(data), "version": version}
 
 
+def exists_marker(out, name):
+    header = os.path.join(out, name, "include", name, name + ".h")
+    if not os.path.exists(header):
+        return False
+    return "rea-stub-gen" in open(header, errors="ignore").read()
+
+
 def framework_path(root, name, private, iossupport=False):
     sub = "PrivateFrameworks" if private else "Frameworks"
     prefix = "System/iOSSupport/System/Library" if iossupport else "System/Library"
@@ -470,6 +503,10 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--exclude-symbols-from", help="raiz de Darling para no repetir sus simbolos")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--include-installed", action="store_true",
+                    help="no descartar frameworks que ya trae Darling")
+    ap.add_argument("--existing-only", action="store_true",
+                    help="regenerar solo los modulos que ya tienen cabecera del generador")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -483,6 +520,8 @@ def main():
             args.out = default_lib_out
         elif args.iossupport:
             args.out = os.path.join(repo, "src", "iossupport-frameworks")
+        elif args.source == "private":
+            args.out = os.path.join(repo, "src", "private-frameworks")
         else:
             args.out = default_out
 
@@ -526,9 +565,11 @@ def main():
 
     private = args.source == "private"
     names = list_frameworks(args.catalina_root, private, args.iossupport)
-    if args.darling_root:
+    if args.darling_root and not args.include_installed:
         have = set(list_frameworks(args.darling_root, private, args.iossupport))
         names = [n for n in names if n not in have]
+    if args.existing_only:
+        names = [n for n in names if exists_marker(args.out, n)]
     if args.only:
         wanted = [n.strip() for n in args.only.split(",") if n.strip()]
         names = [n for n in names if n in wanted]

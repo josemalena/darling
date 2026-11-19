@@ -16,11 +16,10 @@ add_framework(AppleMediaServices
 	FAT
 	CURRENT_VERSION
 	VERSION ${FRAMEWORK_VERSION}
+	TARGET_NAME AppleMediaServices_priv
 	PRIVATE
 
 	SOURCES
-		src/AppleMediaServicesConstants.m
-		src/AppleMediaServicesFunctions.m
 		src/AppleMediaServicesClasses.m
 
 	DEPENDENCIES
