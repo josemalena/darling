@@ -1,0 +1,244 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por TelephonyUtilDynamic. Valen NULL hasta que se implementen. */
+
+void* const _ZN3ctu14kLoggingTagKeyE = (void*)0;
+void* const _ZN3ctu16ScopedLogFlusher21DEFAULT_FLUSH_TIMEOUTE = (void*)0;
+void* const _ZN3ctu23MemoryBufferedLogWriter9UNLIMITEDE = (void*)0;
+void* const _ZN3ctu4llvm9StringRef4nposE = (void*)0;
+void* const _ZTI16MockTimerService = (void*)0;
+void* const _ZTIN3ctu10LogMessageE = (void*)0;
+void* const _ZTIN3ctu10LoggerBaseINS_14DummyLogServerEEE = (void*)0;
+void* const _ZTIN3ctu10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEE = (void*)0;
+void* const _ZTIN3ctu11concurrency7MonitorE = (void*)0;
+void* const _ZTIN3ctu12RestListenerE = (void*)0;
+void* const _ZTIN3ctu12RestResourceE = (void*)0;
+void* const _ZTIN3ctu12StaticLoggerE = (void*)0;
+void* const _ZTIN3ctu12TimerServiceE = (void*)0;
+void* const _ZTIN3ctu12XpcLogServerE = (void*)0;
+void* const _ZTIN3ctu13ResultIsErrorE = (void*)0;
+void* const _ZTIN3ctu13TrackedLoggerE = (void*)0;
+void* const _ZTIN3ctu14SharedLoggableI16MockTimerServiceNS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTIN3ctu14SharedLoggableINS_20DispatchTimerServiceENS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTIN3ctu14XpcLoggerProxyE = (void*)0;
+void* const _ZTIN3ctu15MapRestResourceE = (void*)0;
+void* const _ZTIN3ctu15RestXpcListenerE = (void*)0;
+void* const _ZTIN3ctu16LoggerCommonBaseE = (void*)0;
+void* const _ZTIN3ctu16RestResourceBaseE = (void*)0;
+void* const _ZTIN3ctu16ResultIsNotErrorE = (void*)0;
+void* const _ZTIN3ctu16TreeRestResourceE = (void*)0;
+void* const _ZTIN3ctu18ResultIsEmptyErrorE = (void*)0;
+void* const _ZTIN3ctu19RequestRestResourceE = (void*)0;
+void* const _ZTIN3ctu19RestResourceContextE = (void*)0;
+void* const _ZTIN3ctu20DispatchTimerServiceE = (void*)0;
+void* const _ZTIN3ctu20PropertyRestResourceE = (void*)0;
+void* const _ZTIN3ctu20RestDispatchListenerE = (void*)0;
+void* const _ZTIN3ctu21AssertionRestResourceE = (void*)0;
+void* const _ZTIN3ctu22ConnectionRestResourceE = (void*)0;
+void* const _ZTIN3ctu22RestResourceConnectionE = (void*)0;
+void* const _ZTIN3ctu23DictRestResourceContextE = (void*)0;
+void* const _ZTIN3ctu23MemoryBufferedLogWriterE = (void*)0;
+void* const _ZTIN3ctu24RestListenerDelegateBaseE = (void*)0;
+void* const _ZTIN3ctu25XpcRestResourceConnectionE = (void*)0;
+void* const _ZTIN3ctu26EmptyMockCallArgsExceptionE = (void*)0;
+void* const _ZTIN3ctu27IllegalTimerParamsExceptionE = (void*)0;
+void* const _ZTIN3ctu2cf11map_adapterE = (void*)0;
+void* const _ZTIN3ctu2cf12dict_adapterE = (void*)0;
+void* const _ZTIN3ctu2cf13plist_adapterE = (void*)0;
+void* const _ZTIN3ctu30DispatchRestResourceConnectionE = (void*)0;
+void* const _ZTIN3ctu32ReplyCallbackRestResourceContextE = (void*)0;
+void* const _ZTIN3ctu37ReplyDictRestResourceContextDecoratorE = (void*)0;
+void* const _ZTIN3ctu4Http11HttpRequestE = (void*)0;
+void* const _ZTIN3ctu4Http11HttpSessionE = (void*)0;
+void* const _ZTIN3ctu4Http12HttpResponseE = (void*)0;
+void* const _ZTIN3ctu4rest13RestConnectorE = (void*)0;
+void* const _ZTIN3ctu4rest16RestXpcConnectorE = (void*)0;
+void* const _ZTIN3ctu4rest17RestConnectorSinkINS_20RestDispatchListenerEEE = (void*)0;
+void* const _ZTIN3ctu4rest21RestConnectorDelegateINS_15RestModuleStateEEE = (void*)0;
+void* const _ZTIN3ctu4rest21RestConnectorSinkBaseE = (void*)0;
+void* const _ZTIN3ctu4rest21RestDispatchConnectorE = (void*)0;
+void* const _ZTIN3ctu4rest23RestConnectorSourceBaseE = (void*)0;
+void* const _ZTIN3ctu4rest25RestConnectorDelegateBaseE = (void*)0;
+void* const _ZTIN3ctu5TimerE = (void*)0;
+void* const _ZTIN3ctu6LoggerE = (void*)0;
+void* const _ZTIN3ctu7GestaltE = (void*)0;
+void* const _ZTIN3ctu8LoggableI16MockTimerServiceNS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTIN3ctu8LoggableINS_12XpcLogServerENS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTIN3ctu8LoggableINS_20DispatchTimerServiceENS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTIN3ctu9LogServerE = (void*)0;
+void* const _ZTIN3ctu9LogWriterE = (void*)0;
+void* const _ZTIN3ctu9XpcClientE = (void*)0;
+void* const _ZTIN3ctu9XpcLoggerE = (void*)0;
+void* const _ZTIN3ctu9XpcServerE = (void*)0;
+void* const _ZTIN5boost9exceptionE = (void*)0;
+void* const _ZTINSt3__117bad_function_callE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisI16MockTimerServiceEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu15RestXpcListenerEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu20DispatchTimerServiceEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu20RestDispatchListenerEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu4rest16RestXpcConnectorEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu4rest21RestDispatchConnectorEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu6LoggerEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu9LogServerEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu9XpcClientEEE = (void*)0;
+void* const _ZTINSt3__123enable_shared_from_thisIN3ctu9XpcServerEEE = (void*)0;
+void* const _ZTS16MockTimerService = (void*)0;
+void* const _ZTSN3ctu10LogMessageE = (void*)0;
+void* const _ZTSN3ctu10LoggerBaseINS_14DummyLogServerEEE = (void*)0;
+void* const _ZTSN3ctu10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEE = (void*)0;
+void* const _ZTSN3ctu11concurrency7MonitorE = (void*)0;
+void* const _ZTSN3ctu12RestListenerE = (void*)0;
+void* const _ZTSN3ctu12RestResourceE = (void*)0;
+void* const _ZTSN3ctu12StaticLoggerE = (void*)0;
+void* const _ZTSN3ctu12TimerServiceE = (void*)0;
+void* const _ZTSN3ctu12XpcLogServerE = (void*)0;
+void* const _ZTSN3ctu13ResultIsErrorE = (void*)0;
+void* const _ZTSN3ctu13TrackedLoggerE = (void*)0;
+void* const _ZTSN3ctu14SharedLoggableI16MockTimerServiceNS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTSN3ctu14SharedLoggableINS_20DispatchTimerServiceENS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTSN3ctu14XpcLoggerProxyE = (void*)0;
+void* const _ZTSN3ctu15MapRestResourceE = (void*)0;
+void* const _ZTSN3ctu15RestXpcListenerE = (void*)0;
+void* const _ZTSN3ctu16LoggerCommonBaseE = (void*)0;
+void* const _ZTSN3ctu16RestResourceBaseE = (void*)0;
+void* const _ZTSN3ctu16ResultIsNotErrorE = (void*)0;
+void* const _ZTSN3ctu16TreeRestResourceE = (void*)0;
+void* const _ZTSN3ctu18ResultIsEmptyErrorE = (void*)0;
+void* const _ZTSN3ctu19RequestRestResourceE = (void*)0;
+void* const _ZTSN3ctu19RestResourceContextE = (void*)0;
+void* const _ZTSN3ctu20DispatchTimerServiceE = (void*)0;
+void* const _ZTSN3ctu20PropertyRestResourceE = (void*)0;
+void* const _ZTSN3ctu20RestDispatchListenerE = (void*)0;
+void* const _ZTSN3ctu21AssertionRestResourceE = (void*)0;
+void* const _ZTSN3ctu22ConnectionRestResourceE = (void*)0;
+void* const _ZTSN3ctu22RestResourceConnectionE = (void*)0;
+void* const _ZTSN3ctu23DictRestResourceContextE = (void*)0;
+void* const _ZTSN3ctu23MemoryBufferedLogWriterE = (void*)0;
+void* const _ZTSN3ctu24RestListenerDelegateBaseE = (void*)0;
+void* const _ZTSN3ctu25XpcRestResourceConnectionE = (void*)0;
+void* const _ZTSN3ctu26EmptyMockCallArgsExceptionE = (void*)0;
+void* const _ZTSN3ctu27IllegalTimerParamsExceptionE = (void*)0;
+void* const _ZTSN3ctu2cf11map_adapterE = (void*)0;
+void* const _ZTSN3ctu2cf12dict_adapterE = (void*)0;
+void* const _ZTSN3ctu2cf13plist_adapterE = (void*)0;
+void* const _ZTSN3ctu30DispatchRestResourceConnectionE = (void*)0;
+void* const _ZTSN3ctu32ReplyCallbackRestResourceContextE = (void*)0;
+void* const _ZTSN3ctu37ReplyDictRestResourceContextDecoratorE = (void*)0;
+void* const _ZTSN3ctu4Http11HttpRequestE = (void*)0;
+void* const _ZTSN3ctu4Http11HttpSessionE = (void*)0;
+void* const _ZTSN3ctu4Http12HttpResponseE = (void*)0;
+void* const _ZTSN3ctu4rest13RestConnectorE = (void*)0;
+void* const _ZTSN3ctu4rest16RestXpcConnectorE = (void*)0;
+void* const _ZTSN3ctu4rest17RestConnectorSinkINS_20RestDispatchListenerEEE = (void*)0;
+void* const _ZTSN3ctu4rest21RestConnectorDelegateINS_15RestModuleStateEEE = (void*)0;
+void* const _ZTSN3ctu4rest21RestConnectorSinkBaseE = (void*)0;
+void* const _ZTSN3ctu4rest21RestDispatchConnectorE = (void*)0;
+void* const _ZTSN3ctu4rest23RestConnectorSourceBaseE = (void*)0;
+void* const _ZTSN3ctu4rest25RestConnectorDelegateBaseE = (void*)0;
+void* const _ZTSN3ctu5TimerE = (void*)0;
+void* const _ZTSN3ctu6LoggerE = (void*)0;
+void* const _ZTSN3ctu7GestaltE = (void*)0;
+void* const _ZTSN3ctu8LoggableI16MockTimerServiceNS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTSN3ctu8LoggableINS_12XpcLogServerENS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTSN3ctu8LoggableINS_20DispatchTimerServiceENS_10LoggerBaseINSt3__110shared_ptrINS_9LogServerEEEEEEE = (void*)0;
+void* const _ZTSN3ctu9LogServerE = (void*)0;
+void* const _ZTSN3ctu9LogWriterE = (void*)0;
+void* const _ZTSN3ctu9XpcClientE = (void*)0;
+void* const _ZTSN3ctu9XpcLoggerE = (void*)0;
+void* const _ZTSN3ctu9XpcServerE = (void*)0;
+void* const _ZTSN5boost9exceptionE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu10LogMessageEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu15RestXpcListenerEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu18XpcJetsamAssertionEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu20RestDispatchListenerEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu4rest16RestXpcConnectorEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu4rest21RestDispatchConnectorEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu5power7manager14listenerHandleEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIN3ctu5power7managerEEE = (void*)0;
+void* const _ZTSNSt3__114default_deleteIbEE = (void*)0;
+void* const _ZTSNSt3__117bad_function_callE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisI16MockTimerServiceEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu15RestXpcListenerEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu20DispatchTimerServiceEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu20RestDispatchListenerEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu4rest16RestXpcConnectorEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu4rest21RestDispatchConnectorEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu6LoggerEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu9LogServerEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu9XpcClientEEE = (void*)0;
+void* const _ZTSNSt3__123enable_shared_from_thisIN3ctu9XpcServerEEE = (void*)0;
+void* const _ZTV16MockTimerService = (void*)0;
+void* const _ZTVN3ctu10LogMessageE = (void*)0;
+void* const _ZTVN3ctu11concurrency7MonitorE = (void*)0;
+void* const _ZTVN3ctu12RestListenerE = (void*)0;
+void* const _ZTVN3ctu12RestResourceE = (void*)0;
+void* const _ZTVN3ctu12StaticLoggerE = (void*)0;
+void* const _ZTVN3ctu12TimerServiceE = (void*)0;
+void* const _ZTVN3ctu12XpcLogServerE = (void*)0;
+void* const _ZTVN3ctu13ResultIsErrorE = (void*)0;
+void* const _ZTVN3ctu13TrackedLoggerE = (void*)0;
+void* const _ZTVN3ctu14XpcLoggerProxyE = (void*)0;
+void* const _ZTVN3ctu15MapRestResourceE = (void*)0;
+void* const _ZTVN3ctu15RestXpcListenerE = (void*)0;
+void* const _ZTVN3ctu16LoggerCommonBaseE = (void*)0;
+void* const _ZTVN3ctu16RestResourceBaseE = (void*)0;
+void* const _ZTVN3ctu16ResultIsNotErrorE = (void*)0;
+void* const _ZTVN3ctu16TreeRestResourceE = (void*)0;
+void* const _ZTVN3ctu18ResultIsEmptyErrorE = (void*)0;
+void* const _ZTVN3ctu19RequestRestResourceE = (void*)0;
+void* const _ZTVN3ctu19RestResourceContextE = (void*)0;
+void* const _ZTVN3ctu20DispatchTimerServiceE = (void*)0;
+void* const _ZTVN3ctu20PropertyRestResourceE = (void*)0;
+void* const _ZTVN3ctu20RestDispatchListenerE = (void*)0;
+void* const _ZTVN3ctu21AssertionRestResourceE = (void*)0;
+void* const _ZTVN3ctu22ConnectionRestResourceE = (void*)0;
+void* const _ZTVN3ctu22RestResourceConnectionE = (void*)0;
+void* const _ZTVN3ctu23DictRestResourceContextE = (void*)0;
+void* const _ZTVN3ctu23MemoryBufferedLogWriterE = (void*)0;
+void* const _ZTVN3ctu24RestListenerDelegateBaseE = (void*)0;
+void* const _ZTVN3ctu25XpcRestResourceConnectionE = (void*)0;
+void* const _ZTVN3ctu26EmptyMockCallArgsExceptionE = (void*)0;
+void* const _ZTVN3ctu27IllegalTimerParamsExceptionE = (void*)0;
+void* const _ZTVN3ctu2cf11map_adapterE = (void*)0;
+void* const _ZTVN3ctu2cf12dict_adapterE = (void*)0;
+void* const _ZTVN3ctu2cf13plist_adapterE = (void*)0;
+void* const _ZTVN3ctu30DispatchRestResourceConnectionE = (void*)0;
+void* const _ZTVN3ctu32ReplyCallbackRestResourceContextE = (void*)0;
+void* const _ZTVN3ctu37ReplyDictRestResourceContextDecoratorE = (void*)0;
+void* const _ZTVN3ctu4Http11HttpRequestE = (void*)0;
+void* const _ZTVN3ctu4Http11HttpSessionE = (void*)0;
+void* const _ZTVN3ctu4Http12HttpResponseE = (void*)0;
+void* const _ZTVN3ctu4rest13RestConnectorE = (void*)0;
+void* const _ZTVN3ctu4rest16RestXpcConnectorE = (void*)0;
+void* const _ZTVN3ctu4rest21RestConnectorSinkBaseE = (void*)0;
+void* const _ZTVN3ctu4rest21RestDispatchConnectorE = (void*)0;
+void* const _ZTVN3ctu4rest23RestConnectorSourceBaseE = (void*)0;
+void* const _ZTVN3ctu4rest25RestConnectorDelegateBaseE = (void*)0;
+void* const _ZTVN3ctu5TimerE = (void*)0;
+void* const _ZTVN3ctu6LoggerE = (void*)0;
+void* const _ZTVN3ctu7GestaltE = (void*)0;
+void* const _ZTVN3ctu9LogServerE = (void*)0;
+void* const _ZTVN3ctu9LogWriterE = (void*)0;
+void* const _ZTVN3ctu9XpcClientE = (void*)0;
+void* const _ZTVN3ctu9XpcLoggerE = (void*)0;
+void* const _ZTVN3ctu9XpcServerE = (void*)0;
+void* const kTelephonyUtilTransportConfigMaxPacketSize = (void*)0;

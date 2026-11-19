@@ -422,6 +422,7 @@ add_subdirectory(tools)
 # these have their own component checks on a per-framework basis
 add_subdirectory(frameworks)
 add_subdirectory(private-frameworks)
+add_subdirectory(libstubs)
 
 # /Applications
 #add_subdirectory(external/TextEdit)

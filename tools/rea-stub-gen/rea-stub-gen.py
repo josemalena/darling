@@ -298,10 +298,72 @@ def cmakelists(name, version, compat, current, sources, private):
     return "\n".join(lines)
 
 
+def cmakelists_lib(target, filename, compat, current, sources):
+    lines = ["project(%s)" % target, ""]
+    lines.append('set(DYLIB_INSTALL_NAME "/usr/lib/%s")' % filename)
+    lines.append('set(DYLIB_COMPAT_VERSION "%s")' % compat)
+    lines.append('set(DYLIB_CURRENT_VERSION "%s")' % current)
+    lines.append("")
+    lines.append("add_darling_library(%s SHARED" % target)
+    for src in sources:
+        lines.append("\tsrc/%s" % src)
+    lines.append(")")
+    lines.append("make_fat(%s)" % target)
+    lines.append("target_link_libraries(%s system objc Foundation)" % target)
+    lines.append("install(TARGETS %s DESTINATION libexec/darling/usr/lib)" % target)
+    lines.append("")
+    return "\n".join(lines)
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
+
+
+def generate_lib(macho, filename, out_root, arch, force, dry_run, provided=None):
+    target = re.sub(r"[^A-Za-z0-9_]", "_", filename[:-6].replace("lib", "", 1))
+    dest = os.path.join(out_root, target)
+    if os.path.exists(dest) and not force:
+        print("%-32s ya existe, se salta" % filename)
+        return None
+
+    install, compat, current, version = macho_id(macho)
+    symbols = nm_symbols(macho, arch)
+    classes, funcs, data, skipped = classify(symbols, provided)
+
+    print(
+        "%-32s %5d clases %6d funciones %6d constantes %5d saltados"
+        % (filename, len(classes), len(funcs), len(data), len(skipped))
+    )
+    if dry_run:
+        return {"name": filename, "classes": len(classes), "funcs": len(funcs),
+                "data": len(data), "version": version}
+
+    sources = []
+    if data:
+        write(os.path.join(dest, "src", target + "Constants.m"),
+              constants_file(target, data))
+        sources.append(target + "Constants.m")
+    if funcs:
+        write(os.path.join(dest, "src", target + "Functions.m"),
+              functions_file(target, funcs))
+        sources.append(target + "Functions.m")
+    if classes:
+        write(os.path.join(dest, "src", target + "Classes.m"),
+              classes_file(target, classes))
+        sources.append(target + "Classes.m")
+
+    if not sources:
+        print("%-32s sin simbolos que generar" % filename)
+        return None
+
+    write(os.path.join(dest, "CMakeLists.txt"),
+          cmakelists_lib(target, filename, compat, current, sources))
+    if skipped:
+        write(os.path.join(dest, "simbolos-saltados.txt"), "\n".join(skipped) + "\n")
+    return {"name": filename, "classes": len(classes), "funcs": len(funcs),
+            "data": len(data), "version": version}
 
 
 def generate(macho, name, out_root, arch, private, force, dry_run, provided=None):
@@ -375,17 +437,19 @@ def list_frameworks(root, private):
 def main():
     repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     default_out = os.path.join(repo, "src", "frameworks")
+    default_lib_out = os.path.join(repo, "src", "libstubs")
 
     ap = argparse.ArgumentParser(description="Genera stubs de Darling desde Mach-O de macOS.")
     ap.add_argument("--macho", help="binario Mach-O de Apple")
     ap.add_argument("--name", help="nombre del framework (si no, el del binario)")
     ap.add_argument("--catalina-root", help="raiz de macOS a leer")
     ap.add_argument("--darling-root", help="raiz de Darling instalado para ver que falta")
+    ap.add_argument("--kind", choices=["framework", "lib"], default="framework")
     ap.add_argument("--source", choices=["public", "private"], default="public")
     ap.add_argument("--only", help="lista separada por comas de frameworks")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--arch", default="x86_64")
-    ap.add_argument("--out", default=default_out)
+    ap.add_argument("--out", default=None)
     ap.add_argument("--exclude-symbols-from", help="raiz de Darling para no repetir sus simbolos")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -396,6 +460,9 @@ def main():
     if excl_root:
         provided = provided_symbols(excl_root)
 
+    if args.out is None:
+        args.out = default_lib_out if args.kind == "lib" else default_out
+
     if args.macho:
         name = args.name or os.path.basename(args.macho)
         private = "PrivateFrameworks" in args.macho
@@ -405,6 +472,34 @@ def main():
 
     if not args.catalina_root:
         ap.error("falta --macho o --catalina-root")
+
+    if args.kind == "lib":
+        libdir = os.path.join(args.catalina_root, "usr/lib")
+        names = sorted(f for f in os.listdir(libdir)
+                       if f.endswith(".dylib")
+                       and not os.path.islink(os.path.join(libdir, f)))
+        if args.darling_root:
+            have = set(os.listdir(os.path.join(args.darling_root, "usr/lib")))
+            names = [n for n in names if n not in have]
+        if args.only:
+            wanted = [n.strip() for n in args.only.split(",") if n.strip()]
+            names = [n for n in names if n in wanted or n[:-6] in wanted]
+        if args.limit:
+            names = names[: args.limit]
+
+        total = {"classes": 0, "funcs": 0, "data": 0, "hechos": 0}
+        for name in names:
+            macho = os.path.join(libdir, name)
+            res = generate_lib(macho, name, args.out, args.arch, args.force,
+                               args.dry_run, provided)
+            if not res:
+                continue
+            total["hechos"] += 1
+            for k in ("classes", "funcs", "data"):
+                total[k] += res[k]
+        print("\n%d dylibs, %d clases, %d funciones, %d constantes"
+              % (total["hechos"], total["classes"], total["funcs"], total["data"]))
+        return 0
 
     private = args.source == "private"
     names = list_frameworks(args.catalina_root, private)
