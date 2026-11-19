@@ -1,0 +1,3 @@
+utf8_decodestr
+utf8_encodestr
+utf_extrabytes

@@ -120,7 +120,31 @@ def macho_id(path):
     return install, compat, current, version
 
 
-def classify(symbols):
+def provided_symbols(root):
+    """Simbolos que Darling ya trae: no se vuelven a definir."""
+    found = set()
+    dirs = [os.path.join(root, "usr/lib"), os.path.join(root, "usr/lib/system")]
+    for d in dirs:
+        if not os.path.isdir(d):
+            continue
+        for f in os.listdir(d):
+            if not f.endswith(".dylib"):
+                continue
+            p = os.path.join(d, f)
+            if os.path.islink(p) or not os.path.isfile(p):
+                continue
+            try:
+                out = run(["llvm-nm-18", "-Ug", "--arch=x86_64", p])
+            except subprocess.CalledProcessError:
+                continue
+            for line in out.splitlines():
+                parts = line.split()
+                if len(parts) >= 3 and parts[-2] != "U":
+                    found.add(parts[-1])
+    return found
+
+
+def classify(symbols, provided=None):
     classes = []
     funcs = []
     data = []
@@ -138,6 +162,10 @@ def classify(symbols):
             continue
 
         if bare.startswith(("_objc_", "_mh_")) or bare in RESERVED:
+            skipped.append(bare)
+            continue
+
+        if provided and name in provided:
             skipped.append(bare)
             continue
 
@@ -276,7 +304,7 @@ def write(path, text):
         f.write(text)
 
 
-def generate(macho, name, out_root, arch, private, force, dry_run):
+def generate(macho, name, out_root, arch, private, force, dry_run, provided=None):
     dest = os.path.join(out_root, name)
     if os.path.exists(dest) and not force:
         print("%-32s ya existe, se salta" % name)
@@ -287,7 +315,7 @@ def generate(macho, name, out_root, arch, private, force, dry_run):
 
     install, compat, current, version = macho_id(macho)
     symbols = nm_symbols(macho, arch)
-    classes, funcs, data, skipped = classify(symbols)
+    classes, funcs, data, skipped = classify(symbols, provided)
 
     print(
         "%-32s %5d clases %6d funciones %6d constantes %5d saltados"
@@ -358,14 +386,21 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--arch", default="x86_64")
     ap.add_argument("--out", default=default_out)
+    ap.add_argument("--exclude-symbols-from", help="raiz de Darling para no repetir sus simbolos")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    provided = None
+    excl_root = args.exclude_symbols_from or args.darling_root
+    if excl_root:
+        provided = provided_symbols(excl_root)
+
     if args.macho:
         name = args.name or os.path.basename(args.macho)
         private = "PrivateFrameworks" in args.macho
-        generate(args.macho, name, args.out, args.arch, private, args.force, args.dry_run)
+        generate(args.macho, name, args.out, args.arch, private, args.force,
+                 args.dry_run, provided)
         return 0
 
     if not args.catalina_root:
@@ -389,7 +424,8 @@ def main():
             print("%-32s sin binario" % name)
             total["sin_binario"] += 1
             continue
-        res = generate(macho, name, args.out, args.arch, private, args.force, args.dry_run)
+        res = generate(macho, name, args.out, args.arch, private, args.force,
+                       args.dry_run, provided)
         if not res:
             continue
         total["hechos"] += 1

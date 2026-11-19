@@ -1,0 +1,234 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por TelephonyUtilities. Valen NULL hasta que se implementen. */
+
+void* const TUAudioRouteBluetoothProductIdentifierAirPods = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierAirPods2 = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierAirPods3 = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierBeatsSolo = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierBeatsSoloPro = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierBeatsStudio = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierBeatsStudio2 = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierBeatsX = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierPowerbeats = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierPowerbeats2 = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierPowerbeats4 = (void*)0;
+void* const TUAudioRouteBluetoothProductIdentifierPowerbeatsPro = (void*)0;
+void* const TUAudioSystemActiveCategoryVolumeChangedNotification = (void*)0;
+void* const TUAudioSystemAudioPickableRoutesChanged = (void*)0;
+void* const TUAudioSystemDownlinkMuteStatusChangedNotification = (void*)0;
+void* const TUAudioSystemTTYChangedNotification = (void*)0;
+void* const TUAudioSystemUplinkMuteStatusChangedNotification = (void*)0;
+void* const TUBundleIdentifierCallServicesDaemon = (void*)0;
+void* const TUBundleIdentifierFaceTimeApplication = (void*)0;
+void* const TUBundleIdentifierInCallServiceApplication = (void*)0;
+void* const TUBundleIdentifierMessagesApplication = (void*)0;
+void* const TUBundleIdentifierMobilePhoneApplication = (void*)0;
+void* const TUBundleIdentifierNanoPhoneApplication = (void*)0;
+void* const TUBundleIdentifierTelephonyUtilitiesFramework = (void*)0;
+void* const TUBundleIdentifierTinCan = (void*)0;
+void* const TUBundleIdentifierVideoConferenceIdentifier = (void*)0;
+void* const TUCallAudioPropertiesChangedNotification = (void*)0;
+void* const TUCallCameraTypeChangedNotification = (void*)0;
+void* const TUCallCapabilitiesCloudCallingDevicesChangedNotification = (void*)0;
+void* const TUCallCapabilitiesEmergencyCallbackModeChangedNotification = (void*)0;
+void* const TUCallCapabilitiesEmergencyCallbackPossibleChangedNotification = (void*)0;
+void* const TUCallCapabilitiesFaceTimeAvailabilityChangedNotification = (void*)0;
+void* const TUCallCapabilitiesOutgoingRelayCallerIDChangedNotification = (void*)0;
+void* const TUCallCapabilitiesRelayCallingAvailabilityChangedNotification = (void*)0;
+void* const TUCallCapabilitiesRelayCallingChangedNotification = (void*)0;
+void* const TUCallCapabilitiesSupportsFaceTimeAudioCallsChangedNotification = (void*)0;
+void* const TUCallCapabilitiesSupportsFaceTimeVideoCallsChangedNotification = (void*)0;
+void* const TUCallCapabilitiesSupportsTelephonyCallsChangedNotification = (void*)0;
+void* const TUCallCapabilitiesThumperCallingChangedNotification = (void*)0;
+void* const TUCallCapabilitiesThumperCallingProvisioningURLChangedNotification = (void*)0;
+void* const TUCallCapabilitiesThumperCancelledKey = (void*)0;
+void* const TUCallCapabilitiesThumperFromAliasKey = (void*)0;
+void* const TUCallCapabilitiesThumperPinAlertCompletedNotification = (void*)0;
+void* const TUCallCapabilitiesThumperPinAlertNotification = (void*)0;
+void* const TUCallCapabilitiesThumperPinKey = (void*)0;
+void* const TUCallCapabilitiesThumperSuccessKey = (void*)0;
+void* const TUCallCapabilitiesVoLTECallingChangedNotification = (void*)0;
+void* const TUCallCapabilitiesWiFiCallingChangedNotification = (void*)0;
+void* const TUCallCapabilitiesWiFiCallingProvisioningURLChangedNotification = (void*)0;
+void* const TUCallCenterCallConnectedNotification = (void*)0;
+void* const TUCallCenterCallContinuityStateChangedNotification = (void*)0;
+void* const TUCallCenterCallControlErrorCode = (void*)0;
+void* const TUCallCenterCallInvitationSentNotification = (void*)0;
+void* const TUCallCenterCallStartedConnectingNotification = (void*)0;
+void* const TUCallCenterCallStatusChangedInternalNotification = (void*)0;
+void* const TUCallCenterCallStatusChangedNotification = (void*)0;
+void* const TUCallCenterCallWantsHoldMusicChangedNotification = (void*)0;
+void* const TUCallCenterCallerIDChangedNotification = (void*)0;
+void* const TUCallCenterConferenceParticipantsChangedNotification = (void*)0;
+void* const TUCallCenterControlFailureNotification = (void*)0;
+void* const TUCallCenterInCallServiceDialRequestFailureNotification = (void*)0;
+void* const TUCallCenterInCallServiceDidAppearNotification = (void*)0;
+void* const TUCallCenterInCallServiceLocalVideoDidAppearNotification = (void*)0;
+void* const TUCallCenterInCallServiceSuppressInCallStatusBarToken = (void*)0;
+void* const TUCallCenterIsEmergencyChangedNotification = (void*)0;
+void* const TUCallCenterModelStateChangedNotification = (void*)0;
+void* const TUCallCenterResetCallStateNotification = (void*)0;
+void* const TUCallCenterRestartNotification = (void*)0;
+void* const TUCallCenterVideoCallCameraAspectRatioKey = (void*)0;
+void* const TUCallCenterVideoCallCameraOrientationKey = (void*)0;
+void* const TUCallCenterVideoCallInvitationSentNotification = (void*)0;
+void* const TUCallCenterVideoCallMediaPropertiesChangedNotification = (void*)0;
+void* const TUCallCenterVideoCallMediaStalledChangedNotification = (void*)0;
+void* const TUCallCenterVideoCallPauseChangedNotification = (void*)0;
+void* const TUCallCenterVideoCallStatusChangedNotification = (void*)0;
+void* const TUCallCenterVideoCallVideoQualityChangedNotification = (void*)0;
+void* const TUCallDisplayContextChangedNotification = (void*)0;
+void* const TUCallDowngradedToAudioNotification = (void*)0;
+void* const TUCallFaceTimeIDStatusChangedNotification = (void*)0;
+void* const TUCallFaceTimeRemoteIDSDestinationKey = (void*)0;
+void* const TUCallFaceTimeRemoteMomentsAvailableKey = (void*)0;
+void* const TUCallFaceTimeTransportTypeKey = (void*)0;
+void* const TUCallFilterUnknownCallerAddress = (void*)0;
+void* const TUCallFilteringPreferencesContactsOnlyKey = (void*)0;
+void* const TUCallHardPauseDigitsStateChangedNotification = (void*)0;
+void* const TUCallHistoryControllerDidFinishBoostNotification = (void*)0;
+void* const TUCallHistoryControllerRecentCallsDidChangeNotification = (void*)0;
+void* const TUCallHistoryControllerUnreadAudioCallCountDidChangeNotification = (void*)0;
+void* const TUCallHistoryControllerUnreadCallCountDidChangeNotification = (void*)0;
+void* const TUCallHistoryControllerUnreadVideoCallCountDidChangeNotification = (void*)0;
+void* const TUCallIsOnHoldChangedNotification = (void*)0;
+void* const TUCallIsSendingAudioChangedNotification = (void*)0;
+void* const TUCallIsSendingVideoChangedNotification = (void*)0;
+void* const TUCallIsThirdPartyVideoChangedNotification = (void*)0;
+void* const TUCallIsUplinkMutedChangedNotification = (void*)0;
+void* const TUCallIsUsingBasebandChangedNotification = (void*)0;
+void* const TUCallLocalSenderIdentityAccountUUIDChangedNotification = (void*)0;
+void* const TUCallModelChangedNotification = (void*)0;
+void* const TUCallNeedsManualInCallSoundsChangedNotification = (void*)0;
+void* const TUCallPrefersExclusiveAccessToCellularNetworkChangedNotification = (void*)0;
+void* const TUCallProviderContextChangedNotification = (void*)0;
+void* const TUCallProviderManagerProvidersChangedNotification = (void*)0;
+void* const TUCallRemoteAspectRatioChangedNotification = (void*)0;
+void* const TUCallRemoteCameraOrientationChangedNotification = (void*)0;
+void* const TUCallRemoteParticipantHandlesChangedNotification = (void*)0;
+void* const TUCallRemoteScreenAspectRatioChangedNotification = (void*)0;
+void* const TUCallRemoteScreenOrientationChangedNotification = (void*)0;
+void* const TUCallRemoteUnavailableAlternateButton = (void*)0;
+void* const TUCallRemoteUnavailableAlternateButtonURL = (void*)0;
+void* const TUCallRemoteUnavailableMessage = (void*)0;
+void* const TUCallRemoteUnavailableOtherButton = (void*)0;
+void* const TUCallRemoteUnavailableOtherButtonURL = (void*)0;
+void* const TUCallRemoteUnavailableTitle = (void*)0;
+void* const TUCallRemoteUplinkMutedChangedNotification = (void*)0;
+void* const TUCallRemoteVideoContentRectChangedNotification = (void*)0;
+void* const TUCallShouldSuppressRingingChangedNotification = (void*)0;
+void* const TUCallSourceIdentifierCarPlay = (void*)0;
+void* const TUCallSourceIdentifierHeySiri = (void*)0;
+void* const TUCallSourceIdentifierKey = (void*)0;
+void* const TUCallSourceIdentifierMikeyRoute = (void*)0;
+void* const TUCallSourceIdentifierSpeakerRoute = (void*)0;
+void* const TUCallSupportsTTYWithVoiceChangedNotification = (void*)0;
+void* const TUCallTTYTypeChangedNotification = (void*)0;
+void* const TUCallTranscriptionStringChangedNotification = (void*)0;
+void* const TUCallUserActivityDestinationIDKey = (void*)0;
+void* const TUCallUserActivityHandleKey = (void*)0;
+void* const TUCallUserActivityHandoffContextKey = (void*)0;
+void* const TUCallUserActivityProviderIdentifierKey = (void*)0;
+void* const TUCarPlayHardwareControlEventNotification = (void*)0;
+void* const TUCarrierBundleDomain = (void*)0;
+void* const TUCarrierBundleVisualVoicemailServiceNameKey = (void*)0;
+void* const TUDialAssistDomain = (void*)0;
+void* const TUDialAssistEnabledOverride = (void*)0;
+void* const TUDialAssistUserSettingChanged = (void*)0;
+void* const TUDialRequestOriginatingUIStringDialer = (void*)0;
+void* const TUDialRequestProviderIdentifierKey = (void*)0;
+void* const TUDialRequestQueryItemHandleTypeKey = (void*)0;
+void* const TUDialRequestQueryItemHandleTypeValueEmailAddress = (void*)0;
+void* const TUDialRequestQueryItemHandleTypeValueGeneric = (void*)0;
+void* const TUDialRequestQueryItemHandleTypeValuePhoneNumber = (void*)0;
+void* const TUDialRequestQueryItemNameFaceTimeAddressBookID = (void*)0;
+void* const TUDialRequestQueryItemNameForceAssist = (void*)0;
+void* const TUDialRequestQueryItemNameNoPrompt = (void*)0;
+void* const TUDialRequestQueryItemNameOriginatingUIType = (void*)0;
+void* const TUDialRequestQueryItemNameSuppressAssist = (void*)0;
+void* const TUDialRequestQueryItemNameTelephonyAddressBookID = (void*)0;
+void* const TUDialRequestQueryItemNameVoicemail = (void*)0;
+void* const TUDialRequestQueryItemNameWasAssisted = (void*)0;
+void* const TUDialRequestSchemeFaceTime = (void*)0;
+void* const TUDialRequestSchemeFaceTimeAudio = (void*)0;
+void* const TUDialRequestSchemeFaceTimeAudioPrompt = (void*)0;
+void* const TUDialRequestSchemeFaceTimePrompt = (void*)0;
+void* const TUDialRequestSchemeTelephony = (void*)0;
+void* const TUDialRequestSchemeTelephonyEmergency = (void*)0;
+void* const TUDialRequestSchemeTelephonyLegacy = (void*)0;
+void* const TUDialRequestSchemeTelephonyPrompt = (void*)0;
+void* const TUDialRequestUserActivityTypeAudioCall = (void*)0;
+void* const TUDialRequestUserActivityTypeCall = (void*)0;
+void* const TUDialRequestUserActivityTypeVideoCall = (void*)0;
+void* const TUDialRequestValidityErrorDomain = (void*)0;
+void* const TUEntitlementsAccessCallProvidersCapability = (void*)0;
+void* const TUIDSLookupManagerStatusChangedNotification = (void*)0;
+void* const TUMetadataCacheDidFinishUpdatingNotification = (void*)0;
+void* const TUMobilePhoneDomain = (void*)0;
+void* const TUMobilePhoneLogDialAssistKey = (void*)0;
+void* const TUNotificationCategoryIdentifierNewVoicemail = (void*)0;
+void* const TUNotificationCategoryIdentifierNewVoicemailNoCallerID = (void*)0;
+void* const TUNotificationCategoryIdentifierNewVoicemailNoVisualVoicemail = (void*)0;
+void* const TUNumberToDialOptionsSuppressLocalAssistKey = (void*)0;
+void* const TUPrivacyRulesChangedNotification = (void*)0;
+void* const TUTelephonySchemeTel = (void*)0;
+void* const TUTelephonySchemeTelPrompt = (void*)0;
+void* const TUUserNotificationConversationIdentifierKey = (void*)0;
+void* const TUUserNotificationConversationRemoteMembersKey = (void*)0;
+void* const TUUserNotificationMissedCallDestinationKey = (void*)0;
+void* const TUUserNotificationMissedCallHandleKey = (void*)0;
+void* const TUUserNotificationMissedCallServiceKey = (void*)0;
+void* const TUUserNotificationMissedCallUUIDkey = (void*)0;
+void* const TUUserNotificationThumperAvailableKey = (void*)0;
+void* const TUVideoDeviceControllerDeviceBecameAvailableDeviceUniqueIDKey = (void*)0;
+void* const TUVideoDeviceControllerDeviceBecameAvailableNotification = (void*)0;
+void* const TUVideoDeviceControllerDeviceDidReceiveErrorDeviceUniqueIDKey = (void*)0;
+void* const TUVideoDeviceControllerDeviceDidReceiveErrorErrorKey = (void*)0;
+void* const TUVideoDeviceControllerDeviceDidReceiveErrorNotification = (void*)0;
+void* const TUVideoDeviceControllerDidStartPreviewDeviceUniqueIDKey = (void*)0;
+void* const TUVideoDeviceControllerDidStartPreviewNotification = (void*)0;
+void* const TUVideoDeviceControllerDidStopPreviewNotification = (void*)0;
+void* const TUVideoDeviceControllerInputDevicesChangedNotification = (void*)0;
+void* const TUVideoDeviceControllerLocalAttributesChangedAspectRatioKey = (void*)0;
+void* const TUVideoDeviceControllerLocalAttributesChangedNotification = (void*)0;
+void* const TUVideoDeviceControllerReceivedFirstPreviewFrameNotification = (void*)0;
+void* const TUVideoDeviceControllerZoomAvailableNotification = (void*)0;
+void* const TUVideoDeviceControllerZoomUnavailableNotification = (void*)0;
+void* const TUVideoMirroredChangedNotification = (void*)0;
+void* const TelURLAddressBookUID = (void*)0;
+void* const TelURLForceAssist = (void*)0;
+void* const TelURLOriginatingUIKey = (void*)0;
+void* const TelURLSuppressAssist = (void*)0;
+void* const TelURLWasAssistedKey = (void*)0;
+void* const kFaceTimeAddressBookUIDOption = (void*)0;
+void* const kTUCallHistoryMarkedReadBulletinBoardMessageCallUUIDsKey = (void*)0;
+void* const kTUCallHistoryMarkedReadBulletinBoardMessageName = (void*)0;
+void* const kTUCarPlayHardwareControlButtonDelete = (void*)0;
+void* const kTUCarPlayHardwareControlButtonGreenTelephone = (void*)0;
+void* const kTUCarPlayHardwareControlButtonKey = (void*)0;
+void* const kTUCarPlayHardwareControlButtonKeypad = (void*)0;
+void* const kTUCarPlayHardwareControlButtonMute = (void*)0;
+void* const kTUCarPlayHardwareControlButtonRedTelephone = (void*)0;
+void* const kTUCarPlayHardwareControlButtonWhiteTelephone = (void*)0;
+void* const kTUCarPlayHardwareControlButtonWhiteTelephoneLongPress = (void*)0;
+void* const kTUCarPlayHardwareControlKeypadValueKey = (void*)0;

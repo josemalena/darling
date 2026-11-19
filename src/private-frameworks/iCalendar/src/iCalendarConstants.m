@@ -1,0 +1,237 @@
+/*
+ This file is part of Darling.
+
+ Copyright (C) 2026 Darling Team
+
+ Darling is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Darling is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#import <Foundation/Foundation.h>
+
+/* Constantes exportadas por iCalendar. Valen NULL hasta que se implementen. */
+
+void* const ICSTravelAdvisoryBehavior_Automatic = (void*)0;
+void* const ICSTravelAdvisoryBehavior_Disabled = (void*)0;
+void* const ICSTravelAdvisoryBehavior_Enabled = (void*)0;
+void* const ICSiCalendarErrorDomain = (void*)0;
+void* const kCALSTR_XAPPLE_inviter_name_param = (void*)0;
+void* const kCALSTR_XAPPLE_self_invited_param = (void*)0;
+void* const kCALSTR_XAPPLE_telephone_param = (void*)0;
+void* const kICSSTR_XAPPLE_acknowledged_param = (void*)0;
+void* const kICSSTR_XAPPLE_activity_prop = (void*)0;
+void* const kICSSTR_XAPPLE_app_link_data_prop = (void*)0;
+void* const kICSSTR_XAPPLE_auto_refresh_prop = (void*)0;
+void* const kICSSTR_XAPPLE_autoarchived_param = (void*)0;
+void* const kICSSTR_XAPPLE_bookmark = (void*)0;
+void* const kICSSTR_XAPPLE_calendar_color_prop = (void*)0;
+void* const kICSSTR_XAPPLE_contact_identifiers = (void*)0;
+void* const kICSSTR_XAPPLE_default_alarm = (void*)0;
+void* const kICSSTR_XAPPLE_dontschedule_prop = (void*)0;
+void* const kICSSTR_XAPPLE_dropbox_prop = (void*)0;
+void* const kICSSTR_XAPPLE_end_location = (void*)0;
+void* const kICSSTR_XAPPLE_etag = (void*)0;
+void* const kICSSTR_XAPPLE_ews_attachmentid_param = (void*)0;
+void* const kICSSTR_XAPPLE_ews_busystatus_prop = (void*)0;
+void* const kICSSTR_XAPPLE_ews_changekey_prop = (void*)0;
+void* const kICSSTR_XAPPLE_ews_itemid_prop = (void*)0;
+void* const kICSSTR_XAPPLE_ews_needsserverconfirmation_prop = (void*)0;
+void* const kICSSTR_XAPPLE_ews_permission_prop = (void*)0;
+void* const kICSSTR_XAPPLE_filename_param = (void*)0;
+void* const kICSSTR_XAPPLE_likeness_data_param = (void*)0;
+void* const kICSSTR_XAPPLE_local_default_alarm = (void*)0;
+void* const kICSSTR_XAPPLE_proximity_prop = (void*)0;
+void* const kICSSTR_XAPPLE_related_travel_param = (void*)0;
+void* const kICSSTR_XAPPLE_routing_param = (void*)0;
+void* const kICSSTR_XAPPLE_scheduletag = (void*)0;
+void* const kICSSTR_XAPPLE_serverFilename = (void*)0;
+void* const kICSSTR_XAPPLE_sort_order_prop = (void*)0;
+void* const kICSSTR_XAPPLE_structured_data_prop = (void*)0;
+void* const kICSSTR_XAPPLE_structured_location_prop = (void*)0;
+void* const kICSSTR_XAPPLE_suggestion_info_changed_fields_prop = (void*)0;
+void* const kICSSTR_XAPPLE_suggestion_info_changes_acknowledged_prop = (void*)0;
+void* const kICSSTR_XAPPLE_suggestion_info_opaque_key_prop = (void*)0;
+void* const kICSSTR_XAPPLE_suggestion_info_timestamp_prop = (void*)0;
+void* const kICSSTR_XAPPLE_suggestion_info_unique_key_prop = (void*)0;
+void* const kICSSTR_XAPPLE_travel_advisory_behavior = (void*)0;
+void* const kICSSTR_XAPPLE_travel_default_alarm = (void*)0;
+void* const kICSSTR_XAPPLE_travel_duration = (void*)0;
+void* const kICSSTR_XAPPLE_travel_start = (void*)0;
+void* const kICSSTR_XAPPLE_travel_transparency_param = (void*)0;
+void* const kICSSTR_XAPPLE_universal_id = (void*)0;
+void* const kICSSTR_XCS_access_prop = (void*)0;
+void* const kICSSTR_XCS_attendee_comment_prop = (void*)0;
+void* const kICSSTR_XCS_attendee_ref_param = (void*)0;
+void* const kICSSTR_XCS_dtstamp_param = (void*)0;
+void* const kICSSTR_XCS_email_param = (void*)0;
+void* const kICSSTR_XCS_extendedfreebusy_prop = (void*)0;
+void* const kICSSTR_XCS_maskuid_prop = (void*)0;
+void* const kICSSTR_XCS_private_comment_prop = (void*)0;
+void* const kICSSTR_XWR_alarmuid_prop = (void*)0;
+void* const kICSSTR_XWR_attendee_prop = (void*)0;
+void* const kICSSTR_XWR_caldesc_prop = (void*)0;
+void* const kICSSTR_XWR_calname_prop = (void*)0;
+void* const kICSSTR_XWR_caltype_prop = (void*)0;
+void* const kICSSTR_XWR_cancelid_prop = (void*)0;
+void* const kICSSTR_XWR_expiration_prop = (void*)0;
+void* const kICSSTR_XWR_iconinfo_prop = (void*)0;
+void* const kICSSTR_XWR_invitationid_prop = (void*)0;
+void* const kICSSTR_XWR_itatst_prop = (void*)0;
+void* const kICSSTR_XWR_itmscl_prop = (void*)0;
+void* const kICSSTR_XWR_itsent_prop = (void*)0;
+void* const kICSSTR_XWR_lang_prop = (void*)0;
+void* const kICSSTR_XWR_occdateid_param = (void*)0;
+void* const kICSSTR_XWR_occtrigger_prop = (void*)0;
+void* const kICSSTR_XWR_relcalid_prop = (void*)0;
+void* const kICSSTR_XWR_rsvpneeded_prop = (void*)0;
+void* const kICSSTR_XWR_template_prop = (void*)0;
+void* const kICSSTR_XWR_timezonehint_prop = (void*)0;
+void* const kICSSTR_Xaddress_param = (void*)0;
+void* const kICSSTR_Xapple_abuid_param = (void*)0;
+void* const kICSSTR_Xapple_mapKitHandle_param = (void*)0;
+void* const kICSSTR_Xapple_radius_param = (void*)0;
+void* const kICSSTR_Xdisplayname_param = (void*)0;
+void* const kICSSTR_Xfeature_param = (void*)0;
+void* const kICSSTR_Xfmttype_param = (void*)0;
+void* const kICSSTR_Xinfo_param = (void*)0;
+void* const kICSSTR_Xregion_param = (void*)0;
+void* const kICSSTR_Xtitle_param = (void*)0;
+void* const kICSSTR_Xtype_param = (void*)0;
+void* const kICSSTR_acknowledged_prop = (void*)0;
+void* const kICSSTR_action_prop = (void*)0;
+void* const kICSSTR_alternate_time_proposal_param = (void*)0;
+void* const kICSSTR_alternate_time_proposal_start_date_sub_param = (void*)0;
+void* const kICSSTR_alternate_time_proposal_status_sub_param = (void*)0;
+void* const kICSSTR_altrep_param = (void*)0;
+void* const kICSSTR_attach_prop = (void*)0;
+void* const kICSSTR_attendee_prop = (void*)0;
+void* const kICSSTR_byday_param = (void*)0;
+void* const kICSSTR_byhour_param = (void*)0;
+void* const kICSSTR_byminute_param = (void*)0;
+void* const kICSSTR_bymonth_param = (void*)0;
+void* const kICSSTR_bymonthday_param = (void*)0;
+void* const kICSSTR_bysecond_param = (void*)0;
+void* const kICSSTR_bysetpos_param = (void*)0;
+void* const kICSSTR_byweekno_param = (void*)0;
+void* const kICSSTR_byyearday_param = (void*)0;
+void* const kICSSTR_calscale_prop = (void*)0;
+void* const kICSSTR_categories_prop = (void*)0;
+void* const kICSSTR_class_prop = (void*)0;
+void* const kICSSTR_cn_param = (void*)0;
+void* const kICSSTR_comment_prop = (void*)0;
+void* const kICSSTR_completed_prop = (void*)0;
+void* const kICSSTR_conference_prop = (void*)0;
+void* const kICSSTR_contact_prop = (void*)0;
+void* const kICSSTR_count_param = (void*)0;
+void* const kICSSTR_created_prop = (void*)0;
+void* const kICSSTR_cutype_param = (void*)0;
+void* const kICSSTR_delfrom_param = (void*)0;
+void* const kICSSTR_delto_param = (void*)0;
+void* const kICSSTR_description_prop = (void*)0;
+void* const kICSSTR_dir_param = (void*)0;
+void* const kICSSTR_dtend_prop = (void*)0;
+void* const kICSSTR_dtstamp_prop = (void*)0;
+void* const kICSSTR_dtstart_prop = (void*)0;
+void* const kICSSTR_due_prop = (void*)0;
+void* const kICSSTR_duration_prop = (void*)0;
+void* const kICSSTR_email_param = (void*)0;
+void* const kICSSTR_encoding_param = (void*)0;
+void* const kICSSTR_exdate_prop = (void*)0;
+void* const kICSSTR_exrule_prop = (void*)0;
+void* const kICSSTR_external_reference_id = (void*)0;
+void* const kICSSTR_fbtype_param = (void*)0;
+void* const kICSSTR_fmttype_param = (void*)0;
+void* const kICSSTR_freebusy_prop = (void*)0;
+void* const kICSSTR_freq_param = (void*)0;
+void* const kICSSTR_geo_prop = (void*)0;
+void* const kICSSTR_ignore_on_restore_prop = (void*)0;
+void* const kICSSTR_interval_param = (void*)0;
+void* const kICSSTR_language_param = (void*)0;
+void* const kICSSTR_lastmodified_prop = (void*)0;
+void* const kICSSTR_location_prop = (void*)0;
+void* const kICSSTR_managed_filename_param = (void*)0;
+void* const kICSSTR_managed_id_param = (void*)0;
+void* const kICSSTR_maxresults_prop = (void*)0;
+void* const kICSSTR_member_param = (void*)0;
+void* const kICSSTR_method_prop = (void*)0;
+void* const kICSSTR_mxaresultsize_prop = (void*)0;
+void* const kICSSTR_needs_reply_prop = (void*)0;
+void* const kICSSTR_none_trigger_value = (void*)0;
+void* const kICSSTR_num_guests_param = (void*)0;
+void* const kICSSTR_organizer_prop = (void*)0;
+void* const kICSSTR_partstat_param = (void*)0;
+void* const kICSSTR_percentcomplete_prop = (void*)0;
+void* const kICSSTR_priority_prop = (void*)0;
+void* const kICSSTR_prodid_prop = (void*)0;
+void* const kICSSTR_query_prop = (void*)0;
+void* const kICSSTR_queryname_prop = (void*)0;
+void* const kICSSTR_range_param = (void*)0;
+void* const kICSSTR_rdate_prop = (void*)0;
+void* const kICSSTR_recurrenceid_prop = (void*)0;
+void* const kICSSTR_relatedto_prop = (void*)0;
+void* const kICSSTR_reltype_param = (void*)0;
+void* const kICSSTR_reltype_recurrence_set = (void*)0;
+void* const kICSSTR_repeat_prop = (void*)0;
+void* const kICSSTR_requeststatus_prop = (void*)0;
+void* const kICSSTR_resources_prop = (void*)0;
+void* const kICSSTR_role_param = (void*)0;
+void* const kICSSTR_rrule_prop = (void*)0;
+void* const kICSSTR_rsvp_param = (void*)0;
+void* const kICSSTR_scheduleagent_param = (void*)0;
+void* const kICSSTR_scheduleforcesend_param = (void*)0;
+void* const kICSSTR_schedulestatus_param = (void*)0;
+void* const kICSSTR_scope_prop = (void*)0;
+void* const kICSSTR_sentby_param = (void*)0;
+void* const kICSSTR_sequence_prop = (void*)0;
+void* const kICSSTR_size_param = (void*)0;
+void* const kICSSTR_status_cancelled = (void*)0;
+void* const kICSSTR_status_completed = (void*)0;
+void* const kICSSTR_status_confirmed = (void*)0;
+void* const kICSSTR_status_draft = (void*)0;
+void* const kICSSTR_status_final = (void*)0;
+void* const kICSSTR_status_inprogress = (void*)0;
+void* const kICSSTR_status_needsaction = (void*)0;
+void* const kICSSTR_status_prop = (void*)0;
+void* const kICSSTR_status_tentative = (void*)0;
+void* const kICSSTR_summary_prop = (void*)0;
+void* const kICSSTR_target_prop = (void*)0;
+void* const kICSSTR_title_param = (void*)0;
+void* const kICSSTR_transp_prop = (void*)0;
+void* const kICSSTR_trigger_prop = (void*)0;
+void* const kICSSTR_trigrel_param = (void*)0;
+void* const kICSSTR_type_param = (void*)0;
+void* const kICSSTR_tzid_param = (void*)0;
+void* const kICSSTR_tzid_prop = (void*)0;
+void* const kICSSTR_tzname_prop = (void*)0;
+void* const kICSSTR_tzoffsetfrom_prop = (void*)0;
+void* const kICSSTR_tzoffsetto_prop = (void*)0;
+void* const kICSSTR_tzurl_prop = (void*)0;
+void* const kICSSTR_uid_prop = (void*)0;
+void* const kICSSTR_until_param = (void*)0;
+void* const kICSSTR_url_prop = (void*)0;
+void* const kICSSTR_valuetype_param = (void*)0;
+void* const kICSSTR_version_prop = (void*)0;
+void* const kICSSTR_weekstart_param = (void*)0;
+void* const kICSSTR_x_prop = (void*)0;
+void* const kICSSymbolicColorBlue = (void*)0;
+void* const kICSSymbolicColorBrown = (void*)0;
+void* const kICSSymbolicColorCustom = (void*)0;
+void* const kICSSymbolicColorGreen = (void*)0;
+void* const kICSSymbolicColorOrange = (void*)0;
+void* const kICSSymbolicColorPurple = (void*)0;
+void* const kICSSymbolicColorRed = (void*)0;
+void* const kICSSymbolicColorYellow = (void*)0;
+void* const kXAppleAlarmProxArrive = (void*)0;
+void* const kXAppleAlarmProxConnect = (void*)0;
+void* const kXAppleAlarmProxDepart = (void*)0;
+void* const kXAppleAlarmProxDisconnect = (void*)0;
