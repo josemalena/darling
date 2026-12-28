@@ -109,6 +109,11 @@ set(CMAKE_OSX_DEPLOYMENT_TARGET 11.0 CACHE STRING "The version of macOS we're si
 
 project(darling)
 
+# Con umask 002 (el de Mint) la instalación dejaba las carpetas con escritura de grupo, y con eso un
+# prefijo nuevo se quedaba trabado en «launchctl bootstrap». Se instalan en 755 sin mirar el umask.
+set(CMAKE_INSTALL_DEFAULT_DIRECTORY_PERMISSIONS
+	OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+
 # Most of Darling is built for Darwin. Without this, a toolchain file that sets it to FALSE (as
 # distributions' build tools do) makes custom commands such as `true` resolve to the Darwin
 # executable targets of the same name, which cannot run on the host.
@@ -573,3 +578,5 @@ add_custom_target(uninstall
 	COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/uninstall "${CMAKE_INSTALL_PREFIX}" ${DARLING_UNINSTALL_BINDIR}
 	COMMENT "Uninstall Darling and kernel module"
 	VERBATIM)
+
+add_subdirectory(cmake/permisos)
