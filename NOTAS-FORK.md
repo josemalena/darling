@@ -435,6 +435,10 @@ Con eso no quedó ningún submódulo vacío, ni en `mint-macos-nuevo` ni en `mas
   seguir enlaces. Con `/Applications` del host quedan tapadas TextEdit, Chess y System Preferences del prefijo.
 - darling-cocotron: `WM_CLASS` `darling-<bundle id>` y `_DARLING_APP_NAME` (`d7021d7a`, `ca20c806`). Ahora va en
   `CoreGraphics/X11.backend/X11AppIdentity.h`, porque las ventanas X11 las crea CoreGraphics.
+- darling-cocotron, fuente de la interfaz: «San Francisco», «.SF NS», «Noto Sans» y después la de fontconfig. Las 12
+  pruebas de fuentes pasan sin esas familias y con una que trae sus cuatro caras. Si la instalada no trae negrita o
+  cursiva, las pruebas de negrita y cursiva fallan: hay que instalar la familia completa.
+- Las fuentes de `~/.local/share/fonts` se ven sin portar nada cuando `/Users` es el del host.
 
 ### Lo que el original ya trae
 

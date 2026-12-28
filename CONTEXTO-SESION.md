@@ -1083,13 +1083,14 @@ Hecho y probado en la nube (Xvfb con xfwm4, sin pantalla ni GPU reales):
 - Arranque trabado: causa encontrada y arreglada en darling-xnu.
 - `/Users`, `/Applications` y `/Volumes` del host montados en el prefijo.
 - `WM_CLASS` y `_DARLING_APP_NAME`: `tests/x11-app-identity.sh` de cocotron pasa.
+- Orden de la fuente de la interfaz: las 12 pruebas de fuentes pasan.
 - El TextEdit que trae Darling abre un archivo, escribe, guarda con ⌘S y cierra con ⌘Q (rc=0), también con un disco
   caído en `/Volumes`.
 
 Falta:
 
 1. Probar la rama en la Mac mini con sus discos, y después en la MacBook5,1.
-2. Repasar lo de octubre que no está en el original: orden de fuentes del sistema, fuentes de `~/.local/share/fonts`,
-   `x-constanza-app-menu` en el menú, y las hojas con xfwm4 en vez de Muffin.
+2. Repasar lo de octubre que no está en el original: `x-constanza-app-menu` en el menú, y las hojas con xfwm4 en vez
+   de Muffin.
 3. Calculator y el TextEdit de Apple: solo se prueban en local.
 4. TextEdit: lo que se escribe en un texto plano sale con otra fuente que lo que ya tenía el archivo.
