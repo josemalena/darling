@@ -439,6 +439,10 @@ Con eso no quedó ningún submódulo vacío, ni en `mint-macos-nuevo` ni en `mas
   pruebas de fuentes pasan sin esas familias y con una que trae sus cuatro caras. Si la instalada no trae negrita o
   cursiva, las pruebas de negrita y cursiva fallan: hay que instalar la familia completa.
 - Las fuentes de `~/.local/share/fonts` se ven sin portar nada cuando `/Users` es el del host.
+- darling-cocotron, hojas con xfwm4: el original ya las pega a la ventana y las mueve con ella, así que lo que se hizo
+  para Muffin no se porta. Faltaba el teclado: `NSAlert` no daba teclas a sus botones, y la hoja no recibía las teclas
+  porque xfwm4 no le da el foco a una ventana que no maneja. Ahora Intro, Escape y ⌘D funcionan
+  (`tests/appkit-alert-key-equivalents.m`).
 
 ### Lo que el original ya trae
 
