@@ -444,6 +444,15 @@ Con eso no quedó ningún submódulo vacío, ni en `mint-macos-nuevo` ni en `mas
   porque xfwm4 no le da el foco a una ventana que no maneja. Ahora Intro, Escape y ⌘D funcionan
   (`tests/appkit-alert-key-equivalents.m`).
 
+### master, compilada en la misma máquina
+
+`master` (`6700e3065`) también compila completa desde un clon limpio: 28,970 pasos sin fallos, con
+`-DCOMPONENTS=cli,gui,gui_frameworks,gui_stubs` y sin `CMAKE_BUILD_TYPE` (con `Release` falla objc4). Un prefijo nuevo
+arranca en 1.5 segundos, con y sin las carpetas del host, con `DARLING_ROOTLESS=1` y con el disco que no contesta.
+
+El TextEdit compilado con la base nueva abre ahí y deja escribir en un documento nuevo, pero no abre el archivo que se
+le pasa como argumento, y `open -a` contesta «Failed to launch: -4». Guardar no se probó en `master`.
+
 ### Lo que el original ya trae
 
 Revisado en el código, sin probarlo función por función: pid del host e ícono de la ventana, Super como ⌘, menú global

@@ -1079,6 +1079,7 @@ rama `nube-arranque` de darling, darling-xnu, darlingserver y darling-cocotron. 
 
 Hecho y probado en la nube (Xvfb con xfwm4, sin pantalla ni GPU reales):
 
+- `master` también compila completa y arranca. La base nueva es la que sigue: en ella TextEdit abre y guarda.
 - La base nueva compila y arranca un prefijo nuevo en menos de un segundo, con root y con `DARLING_ROOTLESS=1`.
 - Arranque trabado: causa encontrada y arreglada en darling-xnu.
 - `/Users`, `/Applications` y `/Volumes` del host montados en el prefijo.
